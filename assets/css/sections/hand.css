@@ -1,0 +1,218 @@
+/* Блок «В руке»: карточка товара с лентой из трёх фото заказчика, где платформа в ладони.
+   Анимации от прокрутки страницы нет: блок стоит на месте, до цены и кнопки рукой подать.
+   Лента бесконечная (копии кадров по краям ставит hand.js) — родная горизонтальная прокрутка со «щелчком» по кадрам: свайп, тачпад, стрелки клавиатуры.
+   Десктоп: слева заголовок и покупка со стрелками; справа лента уходит за край окна — следующий кадр выглядывает.
+   Телефон и планшет: заголовок, лента во всю ширину, под ней покупка со стрелками.
+   Стрелки показывает hand.js; без JS лента листается сама по себе. */
+
+.hand {
+  --slide-gap: 1rem;
+  padding: clamp(4rem, 8vw, 7rem) var(--gutter);
+}
+
+.hand__stage {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.hand__text {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-content: start;
+}
+
+.hand__title {
+  font: 800 clamp(3rem, 14vw, 5rem)/.8 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: -.005em;
+}
+
+/* ---------- Стрелки ленты (в строке с кнопкой корзины) ---------- */
+.hand__nav {
+  display: flex;
+  gap: .5rem;
+}
+.hand__nav[hidden] { display: none; }
+
+.hand__arrow {
+  display: grid;
+  place-items: center;
+  width: 52px; height: 52px;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .2s linear, color .2s linear, border-color .2s linear, opacity .2s linear;
+}
+.hand__arrow svg {
+  width: 22px; height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hand__arrow:hover { background: var(--text); border-color: var(--text); color: var(--bg); }
+.hand__arrow:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+/* ---------- Цена, кнопка корзины и стрелки ---------- */
+.hand__buy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+}
+/* цена своей строкой, под ней «В корзину» и стрелки */
+.hand__price {
+  flex-basis: 100%;
+  margin-bottom: .25rem;
+  font: 600 clamp(1.75rem, 1.4rem + 1vw, 2.25rem)/1 var(--font-display);
+  text-transform: uppercase;
+}
+.hand__add { min-width: 12rem; }
+.hand__added {
+  flex-basis: 100%;
+  min-height: 1.5em;
+  font-size: .875rem;
+  color: var(--text-muted);
+}
+.hand__added:empty { display: none; }
+
+/* ---------- Лента ---------- */
+.hand__track {
+  /* лента выходит под поля страницы: кадры уезжают за край окна, а не обрезаются полем */
+  margin-inline: calc(-1 * var(--gutter));
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+}
+.hand__track::-webkit-scrollbar { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .hand__track { cursor: grab; }
+}
+.hand__track.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.hand__track:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
+
+.hand__slides {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--slide-w, 78vw);
+  gap: var(--slide-gap);
+  width: max-content;
+  padding-inline: var(--gutter);
+}
+.hand__slide { scroll-snap-align: start; }
+
+.hand__shot { display: grid; gap: .875rem; }
+.hand__shot picture { display: block; aspect-ratio: 3 / 4; overflow: clip; background: var(--plate-bg); }
+.hand__shot img { width: 100%; height: 100%; object-fit: cover; }
+
+.hand__cap { display: grid; gap: .3rem; }
+.hand__cap-title {
+  font: 600 1.5rem/1 var(--font-display);
+  text-transform: uppercase;
+}
+.hand__cap-text {
+  max-width: 34ch;
+  color: var(--text-muted);
+  font-size: .9375rem;
+  text-wrap: pretty;
+}
+
+/* ---------- Описание и условия заказа под заголовком ---------- */
+.hand__about { display: grid; gap: 1.5rem; }
+.hand__lead {
+  max-width: 34ch;
+  font-size: clamp(1.0625rem, .95rem + .35vw, 1.25rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+/* условия: строками, название узким шрифтом слева, значение справа */
+.hand__facts { display: grid; gap: .75rem; max-width: 32rem; }
+.hand__facts div {
+  display: grid;
+  grid-template-columns: 8.75rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+}
+.hand__facts dt {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  font: 600 1.125rem/1 var(--font-display);
+  text-transform: uppercase;
+}
+
+/* круглые цветные значки условий — в одном ряду со значками кнопки связи */
+.hand__fact-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  color: #fff;
+}
+.hand__fact-mark svg {
+  width: 17px; height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hand__fact-mark--ym svg { width: 32px; height: 32px; stroke: none; } /* фон нарисован в самом знаке */
+.hand__fact-mark--cdek { background: #1AB248; }
+.hand__fact-mark--ask { background: var(--text); color: var(--bg); }
+.hand__facts dd {
+  margin: 0; /* у dd браузер ставит отступ слева */
+  color: var(--text-muted);
+  font-size: .9375rem;
+  line-height: 1.4;
+}
+
+/* ---------- Телефон и планшет: заголовок, лента, покупка со стрелками, описание ---------- */
+@media (max-width: 1023.98px) {
+  .hand__text { display: contents; }
+  .hand__track { order: 1; }
+  .hand__buy { order: 2; }
+  .hand__about { order: 3; padding-top: .5rem; }
+}
+@media (min-width: 720px) and (max-width: 1023.98px) {
+  .hand { --slide-w: 42vw; }
+  .hand__title { font-size: clamp(4.5rem, 10vw, 6.5rem); }
+}
+
+/* ---------- Десктоп: текст слева на высоту ленты, лента справа до края окна ---------- */
+@media (min-width: 1024px) {
+  .hand {
+    /* кадр по высоте помещается в окно вместе с подписью */
+    --slide-h: min(calc(100svh - var(--header-h) - 15rem), 660px);
+    --slide-w: max(300px, calc(var(--slide-h) * .75));
+  }
+  .hand__stage {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 11fr);
+    align-items: stretch;
+    gap: clamp(2rem, 4vw, 4rem);
+  }
+  /* заголовок и описание сверху, покупка со стрелками прижата к низу ленты */
+  .hand__text { grid-template-rows: auto auto 1fr; align-content: stretch; padding-block: .25rem 0; }
+  .hand__buy { align-self: end; }
+  .hand__title { font-size: clamp(5rem, 1rem + 7vw, 11rem); }
+  .hand__lead { font-size: 1.0625rem; }
+  .hand__track { margin-inline-start: 0; scroll-padding-inline: 0; }
+  .hand__slides { padding-inline: 0 var(--gutter); }
+}
+
+/* узкий десктоп: тексту чуть больше места */
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  .hand__stage { grid-template-columns: minmax(0, 6fr) minmax(0, 10fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hand__arrow { transition: none; }
+}

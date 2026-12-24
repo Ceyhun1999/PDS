@@ -1,0 +1,119 @@
+/* Статьи на главной: лента плиток после «Преимуществ».
+   Ширина и поля — как у «Преимуществ» (обёртка до 1486px, поля 22px, промежуток 22px), чтобы края блоков совпадали.
+   Сверху: заголовок слева, справа «Все статьи» и стрелки (стрелки показывает journal.js; без JS лента просто прокручивается).
+   Лента — родная прокрутка со «щелчком» по плиткам; полоса прокрутки скрыта. Плитка — components/post.css. */
+
+.journal {
+  margin: 0 auto 50px;
+  padding: 0 22px;
+  max-width: 1486px;
+}
+
+.journal__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-bottom: 22px;
+}
+.journal__title {
+  margin: 0 auto 0 0;
+  font: 700 clamp(30px, 4vw, 44px)/1 "Oswald", var(--font-display);
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+.journal__all {
+  font: 700 13px/1 "Exo 2", var(--font-text);
+  text-transform: uppercase;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .35em;
+}
+@media (hover: hover) {
+  .journal__all:hover { text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+}
+.journal__all:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+
+.journal__nav { display: flex; gap: 8px; }
+.journal__nav[hidden] { display: none; }
+/* стрелки — как у ленты «В руке»: рамка, срезанный правый нижний угол */
+.journal__arrow {
+  --notch: 10px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px; height: 48px;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--notch)), calc(100% - var(--notch)) 100%, 0 100%);
+  transition: background-color .2s linear, color .2s linear, border-color .2s linear, opacity .2s linear;
+}
+.journal__arrow::after {
+  content: "";
+  position: absolute;
+  right: -1px; bottom: -1px;
+  width: var(--notch); height: var(--notch);
+  background: linear-gradient(to top left, transparent 50%, var(--line) 50%, var(--line) calc(50% + 1.2px), transparent calc(50% + 1.2px));
+  pointer-events: none;
+}
+.journal__arrow svg {
+  width: 22px; height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.journal__arrow:disabled { opacity: .35; cursor: default; }
+@media (hover: hover) {
+  .journal__arrow:not(:disabled):hover { background: var(--text); border-color: var(--text); color: var(--bg); }
+}
+.journal__arrow:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; clip-path: none; }
+
+.journal__track {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  /* поле, чтобы обводка фокуса плитки и кнопки не обрезалась */
+  margin: -4px;
+  padding: 4px;
+  scroll-padding-inline: 4px; /* «щелчок» по краю плитки, а не по краю поля */
+}
+.journal__track::-webkit-scrollbar { display: none; }
+.journal__track:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
+.journal__track.is-dragging { scroll-snap-type: none; cursor: grabbing; }
+.journal__track.is-dragging a { pointer-events: none; }
+
+.journal__list {
+  --per: 1.15; /* сколько плиток видно: на телефоне одна и край следующей */
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 22px * (var(--per) - 1)) / var(--per));
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 720px) { .journal__list { --per: 2; } }
+@media (min-width: 1024px) { .journal__list { --per: 3; } }
+
+.journal__slide {
+  scroll-snap-align: start;
+  min-width: 0;
+}
+.journal__slide img { -webkit-user-drag: none; user-select: none; }
+
+@media (max-width: 767.98px) {
+  .journal { margin-bottom: 30px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journal__arrow { transition: none; }
+}

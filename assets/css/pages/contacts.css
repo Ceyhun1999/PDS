@@ -1,0 +1,137 @@
+/* Страница «Контакты».
+   Главное — три канала строками, крупно, тем же узким шрифтом, что и заголовки: номер и адрес читаются издалека.
+   Значки каналов одноцветные (цвет текста). Ниже две колонки сведений: заказ и доставка, реквизиты.
+   Пока данных нет, значения приглушены (is-todo). Анимаций нет. */
+
+.contacts {
+  padding: calc(var(--header-h) + clamp(2.5rem, 6vw, 5rem)) var(--gutter) clamp(3.5rem, 7vw, 6rem);
+}
+
+.contacts__head {
+  display: grid;
+  gap: 1rem 4rem;
+  align-items: end;
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+.contacts__title {
+  font: 800 clamp(4rem, 19vw, 11rem)/.78 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: -.01em;
+}
+
+.contacts__lead {
+  max-width: 34ch;
+  font: 400 1.0625rem/1.5 var(--font-text);
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+/* ---------- Каналы ---------- */
+.contacts__channels {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line-soft);
+}
+
+.contacts__channel {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  grid-template-areas: "mark label" "mark value";
+  align-items: center;
+  gap: .25rem 1rem;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+/* значки каналов одноцветные: круг цвета текста, рисунок цвета фона — в обеих темах */
+.contacts__mark {
+  grid-area: mark;
+  display: grid;
+  place-items: center;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--text);
+  color: var(--bg);
+}
+.contacts__mark svg {
+  width: 22px; height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.contacts__mark--max svg { width: 19px; height: 19px; fill: currentColor; stroke: none; }
+
+.contacts__label {
+  grid-area: label;
+  font: 500 .9375rem/1.2 var(--font-text);
+  color: var(--text-muted);
+}
+
+.contacts__value {
+  grid-area: value;
+  font: 700 clamp(1.75rem, 6vw, 3.25rem)/1 var(--font-display);
+  text-transform: uppercase;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+a.contacts__value {
+  text-decoration: none;
+  text-underline-offset: .12em;
+  text-decoration-thickness: 2px;
+}
+@media (hover: hover) {
+  a.contacts__value:hover { text-decoration-line: underline; }
+}
+
+/* ещё нет данных от заказчика */
+.contacts .is-todo { color: var(--text-muted); }
+.contacts__value.is-todo { opacity: .6; }
+
+/* ---------- Сведения ---------- */
+.contacts__info {
+  display: grid;
+  gap: 2.5rem 4rem;
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.contacts__subtitle {
+  margin-bottom: 1rem;
+  font: 800 clamp(1.75rem, 4vw, 2.25rem)/.9 var(--font-display);
+  text-transform: uppercase;
+}
+
+.contacts__facts { margin: 0; }
+.contacts__facts > div {
+  display: grid;
+  grid-template-columns: minmax(8.5rem, 11rem) minmax(0, 1fr);
+  gap: .25rem 1.5rem;
+  padding-block: .75rem;
+  border-bottom: 1px solid var(--line-soft);
+  font: 400 1rem/1.45 var(--font-text);
+}
+.contacts__facts dt { color: var(--text-muted); }
+.contacts__facts dd { margin: 0; }
+
+@media (max-width: 479.98px) {
+  .contacts__facts > div { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 768px) {
+  .contacts__channel {
+    grid-template-columns: 44px 9rem minmax(0, 1fr);
+    grid-template-areas: "mark label value";
+    gap: 1.5rem;
+    padding-block: 1.5rem;
+  }
+  .contacts__info { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .contacts__head { grid-template-columns: auto minmax(0, 1fr); }
+  .contacts__lead { padding-bottom: .4em; }
+  .contacts__channel { grid-template-columns: 44px 12rem minmax(0, 1fr); }
+}

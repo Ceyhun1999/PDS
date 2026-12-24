@@ -1,0 +1,37 @@
+/* Дизайн-токены ПДС. Две темы через light-dark():
+   основная тема светлая; data-theme="dark" — выбор пользователя в шапке (сохраняется). */
+:root {
+  color-scheme: light;
+
+  /* Цвета взяты из изделия: олива рамки, чёрный кожух, графит и светлый фон студийной съёмки */
+  --bg: light-dark(#E9EBEA, #17191A);
+  --bg-raised: light-dark(#DEE1DF, #202325);
+  --text: light-dark(#17191A, #E8E7E2);
+  --text-muted: light-dark(#4A4F4C, #A4A8A3);
+  --line: light-dark(rgb(23 25 26 / .42), rgb(232 231 226 / .45));
+  --line-soft: light-dark(rgb(23 25 26 / .1), rgb(232 231 226 / .1)); /* кромка шапки над содержимым */
+  --accent: light-dark(#55622A, #A3B060);
+  --plate-bg: #E9EBEA; /* фон крупных планов, он же фон съёмки: одинаков в обеих темах */
+
+  /* Свет сцены */
+  --key-light: light-dark(rgb(255 255 255 / .75), rgb(210 220 196 / .11));
+  --product-shadow: light-dark(rgb(30 34 26 / .32), rgb(0 0 0 / .62));
+  --sweep: light-dark(rgb(255 255 255 / .5), rgb(255 255 255 / .3));
+
+  --font-display: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif;
+  --font-text: "Golos Text", system-ui, sans-serif;
+
+  --gutter: clamp(20px, 4vw, 64px);
+  --header-h: 72px; /* высота шапки: 64 телефон, 72 планшет, 84 десктоп */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+@media (max-width: 767.98px) {
+  :root { --header-h: 64px; }
+}
+@media (min-width: 1024px) {
+  :root { --header-h: 84px; }
+}

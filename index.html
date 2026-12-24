@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Платформа Чиж-2 для ПУ-2 — Пром. Дизайн Смоленск</title>
+  <meta name="description" content="Платформа Чиж-2 для ПУ-2 от бренда «Пром. Дизайн Смоленск»: внешний вид, фактура корпуса и цвета исполнения.">
+  <meta name="theme-color" content="#E9EBEA">
+  <!-- Иконки: слово «ПДС» на чёрном, срезанный угол как у кнопок. favicon.ico в корне — для браузеров и поисковиков, которые ищут /favicon.ico -->
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="assets/favicon/site.webmanifest">
+
+  <!-- Тема и первый показ решаются до отрисовки: без вспышки чужой темы -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      try { var t = localStorage.getItem('pds-theme'); if (t === 'dark') d.dataset.theme = t; } catch (e) {}
+      if (matchMedia('(prefers-reduced-motion: no-preference)').matches) d.classList.add('js-motion');
+    })();
+  </script>
+
+  <link rel="preload" href="assets/fonts/sofia-sans-extra-condensed-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.31/dist/lenis.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.5.13/dist/css/intlTelInput.min.css">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=4">
+  <link rel="stylesheet" href="assets/css/base.css?v=2">
+  <link rel="stylesheet" href="assets/css/components/header.css?v=13">
+  <link rel="stylesheet" href="assets/css/components/cart.css?v=6">
+  <link rel="stylesheet" href="assets/css/components/dock.css?v=4">
+  <link rel="stylesheet" href="assets/css/components/footer.css?v=10">
+  <link rel="stylesheet" href="assets/css/sections/hero.css?v=3">
+  <link rel="stylesheet" href="assets/css/sections/hand.css?v=13">
+  <link rel="stylesheet" href="assets/css/sections/assembly.css?v=6">
+  <link rel="stylesheet" href="assets/css/sections/perks.css?v=3">
+  <link rel="stylesheet" href="assets/css/components/post.css?v=1">
+  <link rel="stylesheet" href="assets/css/sections/journal.css?v=2">
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.31/dist/lenis.min.js" defer></script>
+  <script src="assets/js/smooth-scroll.js?v=2" defer></script>
+  <script src="assets/js/header.js?v=7" defer></script>
+  <script src="assets/js/cart.js?v=2" defer></script>
+  <script src="assets/js/dock.js?v=3" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.5.13/dist/js/intlTelInput.min.js" defer></script>
+  <script src="assets/js/phone.js?v=2" defer></script>
+  <script src="assets/js/footer.js?v=3" defer></script>
+  <script src="assets/js/sections/assembly.js?v=19" defer></script>
+  <script src="assets/js/sections/hand.js?v=9" defer></script>
+  <script src="assets/js/sections/perks.js?v=1" defer></script>
+  <script src="assets/js/sections/journal.js?v=1" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+
+<!-- ===== Шапка ===== -->
+<!-- Знак ПДС — вектор с логотипа заказчика (assets/img/brand). Разделы главной ещё не свёрстаны: якоря #catalog и далее заработают, когда появятся блоки -->
+<header class="site-header" data-header>
+  <div class="site-header__bar">
+    <a class="brand" href="index.html" aria-label="Пром. Дизайн Смоленск, на главную">
+      <svg class="brand__logo" viewBox="0 0 674.6 201.1" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M516.5 0.5 474 38.8 474 168.1 506.6 201.1 650.5 201.1 674.6 177.2 674.6 146.6 530.9 146.6 530.9 53.7 674.6 53.7 674.6 17.4 657.2 0.5ZM448.2 0.5 316 0.5 239.2 119 239.2 146.6 223.1 146.6 223.1 201.1 365.6 201.1 402.2 146.6 288.9 146.6 288.9 130.5 342.1 49.8 395.1 49.8 395.1 136.8 448.2 136.8ZM0.1 32.8 0.1 201.1 55.8 201.1 55.8 53.7 149.7 53.7 149.7 201.1 208.8 201.1 208.8 0.5 33.2 0.5Z"/><path class="brand__dot" d="M464.5 151 418.2 151 385.5 201.1 435 201.1 464.5 158.4Z"/></svg>
+    </a>
+
+    <nav class="site-nav" aria-label="Разделы сайта">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="index.html#catalog"><span class="site-nav__clip"><span class="site-nav__roll" data-label="Каталог">Каталог</span></span></a></li>
+        <li><a class="site-nav__link" href="index.html#gallery"><span class="site-nav__clip"><span class="site-nav__roll" data-label="Галерея">Галерея</span></span></a></li>
+        <li><a class="site-nav__link" href="index.html#video"><span class="site-nav__clip"><span class="site-nav__roll" data-label="Видео">Видео</span></span></a></li>
+        <li><a class="site-nav__link" href="index.html#about"><span class="site-nav__clip"><span class="site-nav__roll" data-label="О бренде">О бренде</span></span></a></li>
+        <li><a class="site-nav__link" href="faq.html"><span class="site-nav__clip"><span class="site-nav__roll" data-label="Вопросы">Вопросы</span></span></a></li>
+        <li><a class="site-nav__link" href="articles.html"><span class="site-nav__clip"><span class="site-nav__roll" data-label="Статьи">Статьи</span></span></a></li>
+        <li><a class="site-nav__link" href="contacts.html"><span class="site-nav__clip"><span class="site-nav__roll" data-label="Контакты">Контакты</span></span></a></li>
+      </ul>
+    </nav>
+
+    <div class="site-header__tools">
+      <button class="theme-switch" type="button" aria-pressed="false" aria-label="Тёмная тема" data-theme-toggle>
+        <span class="theme-switch__knob" aria-hidden="true"></span>
+        <svg class="theme-switch__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+        <svg class="theme-switch__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <button class="header-link cart-link" type="button" aria-label="Корзина, 0 товаров" aria-controls="cart-panel" aria-expanded="false" data-cart-open>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 8h15l-1.2 12.5H5.7z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/></svg><span class="cart-link__count" aria-hidden="true">0</span>
+      </button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+        <span class="menu-toggle__label">Меню</span>
+        <span class="menu-toggle__icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+
+  <dialog class="site-menu" id="site-menu" aria-label="Меню" data-lenis-prevent>
+    <div class="site-menu__in">
+      <div class="site-menu__bar">
+        <a class="brand" href="index.html" aria-label="Пром. Дизайн Смоленск, на главную">
+          <svg class="brand__logo" viewBox="0 0 674.6 201.1" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M516.5 0.5 474 38.8 474 168.1 506.6 201.1 650.5 201.1 674.6 177.2 674.6 146.6 530.9 146.6 530.9 53.7 674.6 53.7 674.6 17.4 657.2 0.5ZM448.2 0.5 316 0.5 239.2 119 239.2 146.6 223.1 146.6 223.1 201.1 365.6 201.1 402.2 146.6 288.9 146.6 288.9 130.5 342.1 49.8 395.1 49.8 395.1 136.8 448.2 136.8ZM0.1 32.8 0.1 201.1 55.8 201.1 55.8 53.7 149.7 53.7 149.7 201.1 208.8 201.1 208.8 0.5 33.2 0.5Z"/><path class="brand__dot" d="M464.5 151 418.2 151 385.5 201.1 435 201.1 464.5 158.4Z"/></svg>
+        </a>
+        <button class="theme-switch" type="button" aria-pressed="false" aria-label="Тёмная тема" data-theme-toggle>
+          <span class="theme-switch__knob" aria-hidden="true"></span>
+          <svg class="theme-switch__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+          <svg class="theme-switch__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        </button>
+        <button class="icon-button menu-close" type="button" aria-label="Закрыть меню" data-menu-close>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+        </button>
+      </div>
+      <nav class="site-menu__nav" aria-label="Разделы сайта">
+        <ul class="site-menu__list">
+          <li class="site-menu__item"><a class="site-menu__link" style="--i: 0" href="index.html#catalog">Каталог</a></li>
+          <li class="site-menu__item"><a class="site-menu__link" style="--i: 1" href="index.html#gallery">Галерея</a></li>
+          <li class="site-menu__item"><a class="site-menu__link" style="--i: 2" href="index.html#video">Видео</a></li>
+          <li class="site-menu__item"><a class="site-menu__link" style="--i: 3" href="index.html#about">О бренде</a></li>
+          <li class="site-menu__item"><a class="site-menu__link" style="--i: 4" href="faq.html">Вопросы</a></li>
+          <li class="site-menu__item"><a class="site-menu__link" style="--i: 5" href="articles.html">Статьи</a></li>
+          <li class="site-menu__item"><a class="site-menu__link" style="--i: 6" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </dialog>
+</header>
+
+<!-- ===== Корзина: панель справа ===== -->
+<dialog class="cart-panel" id="cart-panel" aria-labelledby="cart-title" data-lenis-prevent>
+  <div class="cart-panel__in">
+    <div class="cart-panel__head">
+      <h2 class="cart-panel__title" id="cart-title">Корзина</h2>
+      <button class="icon-button cart-panel__close" type="button" aria-label="Закрыть корзину">
+        <svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+      </button>
+    </div>
+    <div class="cart-panel__body">
+      <div class="cart-panel__empty">
+        <p class="cart-panel__empty-title">Корзина пуста</p>
+        <p>Выберите изделие в каталоге — оно появится здесь.</p>
+        <a class="button button--line" href="index.html#catalog">Перейти в каталог</a>
+      </div>
+      <ul class="cart-panel__list" hidden></ul>
+    </div>
+    <div class="cart-panel__foot" hidden>
+      <p class="cart-panel__total"><span class="cart-panel__total-label">Итого</span> <span class="cart-panel__total-value">Уточняется</span></p>
+      <p class="cart-panel__note">Стоимость доставки СДЭК рассчитается при оформлении.</p>
+      <!-- checkout.html — оформление заказа, будет свёрстано отдельно; в OpenCart это checkout/checkout -->
+      <a class="button" href="checkout.html">Оформить заказ</a>
+    </div>
+  </div>
+</dialog>
+
+<main id="main">
+
+  <!-- ===== Первый экран: изделие собирается при прокрутке ===== -->
+  <!-- Шесть частей вырезаны из одного снимка заказчика по наружным границам; названия — с рекламного макета заказчика.
+       Внутренних деталей нет. Чего на фото не видно, то не дорисовано: рукоять под накладкой — фактура той же рамки с видимого участка рукояти,
+       гнёзда кнопок — тёмное углубление, от обоймы показано только видимое основание.
+       ЧЕРНОВИК ТЕКСТОВ: названия частей и модели ждут подтверждения заказчика. -->
+  <section class="hero hero--build" id="hero" aria-labelledby="hero-title">
+    <div class="hero__stage">
+      <div class="hero__key" aria-hidden="true"></div>
+
+      <h1 class="hero__title" id="hero-title">
+        <span class="hero__word" translate="no">Чиж-2</span>
+        <span class="hero__lead">Платформа для ПУ-2</span>
+      </h1>
+
+      <div class="hero__product">
+        <div class="hero__product-in" role="img" aria-label="Платформа Чиж-2 в оливковом цвете с чёрным кожухом, вид слева">
+          <div class="hero__shadow" aria-hidden="true"></div>
+          <picture class="build__part build__part--frame">
+            <source type="image/avif" sizes="(min-width: 1024px) 56vw, 94vw" srcset="assets/img/assembly/part-frame-1200.avif?v=5 1200w, assets/img/assembly/part-frame-2000.avif?v=5 2000w">
+            <source type="image/webp" sizes="(min-width: 1024px) 56vw, 94vw" srcset="assets/img/assembly/part-frame-1200.webp?v=5 1200w, assets/img/assembly/part-frame-2000.webp?v=5 2000w">
+            <img src="assets/img/assembly/part-frame-1200.webp?v=5" width="2400" height="1800" alt="" fetchpriority="high">
+          </picture>
+          <picture class="build__part build__part--mag">
+            <source type="image/avif" sizes="(min-width: 1024px) 56vw, 94vw" srcset="assets/img/assembly/part-mag-1200.avif?v=5 1200w, assets/img/assembly/part-mag-2000.avif?v=5 2000w">
+            <source type="image/webp" sizes="(min-width: 1024px) 56vw, 94vw" srcset="assets/img/assembly/part-mag-1200.webp?v=5 1200w, assets/img/assembly/part-mag-2000.webp?v=5 2000w">
+            <img src="assets/img/assembly/part-mag-1200.webp?v=5" width="2400" height="1800" alt="">
+          </picture>
+          <picture class="build__part build__part--slide">
+            <source type="image/avif" sizes="(min-width: 1024px) 56vw, 94vw" srcset="assets/img/assembly/part-slide-1200.avif?v=5 1200w, assets/img/assembly/part-slide-2000.avif?v=5 2000w">
+            <source type="image/webp" sizes="(min-width: 1024px) 56vw, 94vw" srcset="assets/img/assembly/part-slide-1200.webp?v=5 1200w, assets/img/assembly/part-slide-2000.webp?v=5 2000w">
+            <img src="assets/img/assembly/part-slide-1200.webp?v=5" width="2400" height="1800" alt="">
+          </picture>
+          <picture class="build__part build__part--safety">
+            <source type="image/avif" sizes="(min-width: 1024px) 56vw, 94vw" srcset="assets/img/assembly/part-safety-1200.avif?v=5 1200w, assets/img/assembly/part-safety-2000.avif?v=5 2000w">
+            <source type="image/webp" sizes="(min-width: 1024px) 56vw, 94vw" srcset="assets/img/assembly/part-safety-1200.webp?v=5 1200w, assets/img/assembly/part-safety-2000.webp?v=5 2000w">
+            <img src="assets/img/assembly/part-safety-1200.webp?v=5" width="2400" height="1800" alt="">
+          </picture>
+          <picture class="build__part build__part--release">
+            <source type="image/avif" sizes="(min-width: 1024px) 56vw, 94vw" srcset="assets/img/assembly/part-release-1200.avif?v=5 1200w, assets/img/assembly/part-release-2000.avif?v=5 2000w">
+            <source type="image/webp" sizes="(min-width: 1024px) 56vw, 94vw" srcset="assets/img/assembly/part-release-1200.webp?v=5 1200w, assets/img/assembly/part-release-2000.webp?v=5 2000w">
+            <img src="assets/img/assembly/part-release-1200.webp?v=5" width="2400" height="1800" alt="">
+          </picture>
+          <picture class="build__part build__part--sleeve">
+            <source type="image/avif" sizes="(min-width: 1024px) 56vw, 94vw" srcset="assets/img/assembly/part-sleeve-1200.avif?v=5 1200w, assets/img/assembly/part-sleeve-2000.avif?v=5 2000w">
+            <source type="image/webp" sizes="(min-width: 1024px) 56vw, 94vw" srcset="assets/img/assembly/part-sleeve-1200.webp?v=5 1200w, assets/img/assembly/part-sleeve-2000.webp?v=5 2000w">
+            <img src="assets/img/assembly/part-sleeve-1200.webp?v=5" width="2400" height="1800" alt="">
+          </picture>
+          <div class="hero__sweep" aria-hidden="true"><i></i></div>
+          <!-- Точки выносок: координаты в процентах кадра собранного изделия (вид слева) -->
+          <span class="hero__point" data-for="slide" style="--px: 55%; --py: 11%"></span>
+          <span class="hero__point" data-for="safety" style="--px: 56.4%; --py: 25%"></span>
+          <span class="hero__point" data-for="release" style="--px: 52%; --py: 34.5%"></span>
+          <span class="hero__point" data-for="grip" style="--px: 71%; --py: 70%"></span>
+          <span class="hero__point" data-for="antabka" style="--px: 85%; --py: 88.4%"></span>
+          <span class="hero__point" data-for="mag" style="--px: 70%; --py: 93.5%"></span>
+        </div>
+      </div>
+
+      <ol class="build__steps" aria-label="Наружные части изделия">
+        <li class="build__step" data-step="frame">Рамка</li>
+        <li class="build__step" data-step="sleeve">Накладка рукояти</li>
+        <li class="build__step" data-step="slide">Кожух</li>
+        <li class="build__step" data-step="safety">Предохранитель</li>
+        <li class="build__step" data-step="release">Кнопка сброса обоймы</li>
+        <li class="build__step" data-step="mag">Обойма</li>
+      </ol>
+
+      <!-- После сборки: шесть выносок по наружным элементам с рекламного макета заказчика. ЧЕРНОВИК ТЕКСТОВ.
+       С макета не перенесены «Легально в РФ» (правовой статус) и «на 4 Сигнала» (характеристика): ждут подтверждения.
+       Крупных планов нет: подписи стоят напротив точек на корпусе, как на чертеже. Снимки вернутся, когда будут макрофото. -->
+      <div class="hero__lines" aria-hidden="true">
+        <span class="hero__line" data-for="slide"></span><span class="hero__end" data-for="slide"></span>
+        <span class="hero__line" data-for="safety"></span><span class="hero__end" data-for="safety"></span>
+        <span class="hero__line" data-for="release"></span><span class="hero__end" data-for="release"></span>
+        <span class="hero__line" data-for="grip"></span><span class="hero__end" data-for="grip"></span>
+        <span class="hero__line" data-for="antabka"></span><span class="hero__end" data-for="antabka"></span>
+        <span class="hero__line" data-for="mag"></span><span class="hero__end" data-for="mag"></span>
+      </div>
+
+      <ul class="hero__details callouts" aria-label="Наружные элементы изделия">
+        <li class="hero__detail callout" data-detail="slide">
+          <span class="callout__title">Кожух</span>
+          <span class="callout__text">Чёрный, с поперечными прорезями по всей длине верхней части.</span>
+        </li>
+        <li class="hero__detail callout" data-detail="safety">
+          <span class="callout__title">Предохранитель</span>
+          <span class="callout__text">Круглая кнопка с рифлёным торцом на левой стороне рамки.</span>
+        </li>
+        <li class="hero__detail callout" data-detail="release">
+          <span class="callout__title">Кнопка сброса обоймы</span>
+          <span class="callout__text">Вытянутая, с рёбрами, под предохранителем.</span>
+        </li>
+        <li class="hero__detail callout" data-detail="grip">
+          <span class="callout__title">Накладка рукояти</span>
+          <span class="callout__text">Резиновая, с точечным рифлением и сквозными отверстиями.</span>
+        </li>
+        <li class="hero__detail callout" data-detail="antabka">
+          <span class="callout__title">Антабка</span>
+          <span class="callout__text">Проушина у нижнего заднего края рукояти.</span>
+        </li>
+        <li class="hero__detail callout" data-detail="mag">
+          <span class="callout__title">Обойма</span>
+          <span class="callout__text">Снизу рукояти видно её основание.</span>
+        </li>
+        <li class="hero__colors">
+          <span class="hero__colors-title">Цвета корпуса</span>
+          <ul class="swatches">
+            <li><span class="swatch" style="--c: #5B6A2E" aria-hidden="true"></span>Олива</li>
+            <li><span class="swatch" style="--c: #1C1D1F" aria-hidden="true"></span>Чёрный</li>
+            <li><span class="swatch" style="--c: #D9531E" aria-hidden="true"></span>Оранжевый</li>
+          </ul>
+        </li>
+      </ul>
+
+    </div>
+  </section>
+
+  <!-- ===== В руке ===== -->
+  <!-- Фото заказчика (предварительные). Подписи описывают только видимое на снимках. Название товара в корзине — рабочее, до согласования «Сыч-2» / «Чиж-2».
+       Лента ракурсов: родная горизонтальная прокрутка со «щелчком» по кадрам (свайп, тачпад, стрелки клавиатуры); стрелки рядом с кнопкой корзины включает hand.js. -->
+  <section class="hand" id="hand" aria-labelledby="hand-title" data-header-solid>
+    <div class="hand__stage">
+      <div class="hand__text">
+        <h2 class="hand__title" id="hand-title">В руке</h2>
+        <!-- Описание — только то, что видно на фото; условия заказа — из переписки с заказчиком (ЮMoney, СДЭК, почта / телефон / MAX) -->
+        <div class="hand__about">
+          <p class="hand__lead">Адаптер-платформа для пускового устройства ПУ2 тульской фирмы «А+А»: правильная установка и фиксация устройства, доступ к затвору, предохранителю, спусковому крючку и кнопке сброса обоймы.</p>
+          <dl class="hand__facts">
+            <!-- значки: ЮMoney — знак с yoomoney.ru в фирменном фиолетовом; СДЭК — фирменный зелёный и значок посылки
+                 (официальный логотип с cdek.ru не скачался — заменить, когда будет файл); вопросы — облачко, как на кнопке связи -->
+            <div><dt><span class="hand__fact-mark hand__fact-mark--ym" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#8B3FFD"/><path transform="translate(26 33.2) scale(.84)" fill="#fff" d="M36.33 0c-11.14 0-20 8.987-20 20 0 11.14 8.987 20 20 20 11.012 0 20-8.987 20-20s-8.988-20-20-20zm0 27.342c-4.051 0-7.47-3.418-7.47-7.469 0-4.05 3.419-7.468 7.47-7.468 4.05 0 7.468 3.418 7.468 7.468-.127 4.178-3.418 7.469-7.469 7.469zM16.203 5.696V34.81h-7.09L0 5.696h16.203z"/></svg></span>Оплата</dt><dd>ЮMoney</dd></div>
+            <div><dt><span class="hand__fact-mark hand__fact-mark--cdek" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg></span>Доставка</dt><dd>СДЭК, стоимость рассчитается при оформлении</dd></div>
+            <div><dt><span class="hand__fact-mark hand__fact-mark--ask" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5h16v10.5H10l-4.5 3.5V16H4z"/></svg></span>Вопросы</dt><dd>Почта, телефон или MAX</dd></div>
+          </dl>
+        </div>
+        <div class="hand__buy">
+          <p class="hand__price">Цена уточняется</p>
+          <button class="button hand__add" type="button" data-add-to-cart data-id="platform-pu2" data-name="Платформа для ПУ-2">В корзину</button>
+          <!-- стрелки ленты стоят рядом с кнопкой корзины -->
+          <div class="hand__nav" hidden>
+            <button class="hand__arrow" type="button" data-dir="-1" aria-controls="hand-track" aria-label="Предыдущий ракурс">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5 8 12l7 7"/></svg>
+            </button>
+            <button class="hand__arrow" type="button" data-dir="1" aria-controls="hand-track" aria-label="Следующий ракурс">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+          <p class="hand__added" role="status"></p>
+        </div>
+      </div>
+
+      <div class="hand__track" id="hand-track" data-lenis-prevent-horizontal role="region" aria-roledescription="карусель" aria-label="Ракурсы: платформа в руке" tabindex="0">
+        <ol class="hand__slides">
+          <li class="hand__slide" aria-roledescription="слайд" aria-label="1 из 3">
+            <figure class="hand__shot">
+              <picture>
+                <source type="image/avif" sizes="(min-width: 1024px) 36vw, (min-width: 720px) 44vw, 80vw" srcset="assets/img/hand/hand-left-720.avif 720w, assets/img/hand/hand-left-1200.avif 1200w">
+                <source type="image/webp" sizes="(min-width: 1024px) 36vw, (min-width: 720px) 44vw, 80vw" srcset="assets/img/hand/hand-left-720.webp 720w, assets/img/hand/hand-left-1200.webp 1200w">
+                <img src="assets/img/hand/hand-left-720.webp" width="1200" height="1600" alt="Платформа в руке, вид слева" loading="lazy" decoding="async">
+              </picture>
+              <figcaption class="hand__cap">
+                <span class="hand__cap-title">Слева</span>
+                <span class="hand__cap-text">Рукоять лежит в ладони, кнопки на рамке — над большим пальцем.</span>
+              </figcaption>
+            </figure>
+          </li>
+          <li class="hand__slide" aria-roledescription="слайд" aria-label="2 из 3">
+            <figure class="hand__shot">
+              <picture>
+                <source type="image/avif" sizes="(min-width: 1024px) 36vw, (min-width: 720px) 44vw, 80vw" srcset="assets/img/hand/hand-right-720.avif 720w, assets/img/hand/hand-right-1200.avif 1200w">
+                <source type="image/webp" sizes="(min-width: 1024px) 36vw, (min-width: 720px) 44vw, 80vw" srcset="assets/img/hand/hand-right-720.webp 720w, assets/img/hand/hand-right-1200.webp 1200w">
+                <img src="assets/img/hand/hand-right-720.webp" width="1200" height="1600" alt="Платформа в руке, вид справа" loading="lazy" decoding="async">
+              </picture>
+              <figcaption class="hand__cap">
+                <span class="hand__cap-title">Справа</span>
+                <span class="hand__cap-text">Накладка обхватывает рукоять, рифлёная часть — под пальцами.</span>
+              </figcaption>
+            </figure>
+          </li>
+          <li class="hand__slide" aria-roledescription="слайд" aria-label="3 из 3">
+            <figure class="hand__shot">
+              <picture>
+                <source type="image/avif" sizes="(min-width: 1024px) 36vw, (min-width: 720px) 44vw, 80vw" srcset="assets/img/hand/hand-below-720.avif 720w, assets/img/hand/hand-below-1200.avif 1200w">
+                <source type="image/webp" sizes="(min-width: 1024px) 36vw, (min-width: 720px) 44vw, 80vw" srcset="assets/img/hand/hand-below-720.webp 720w, assets/img/hand/hand-below-1200.webp 1200w">
+                <img src="assets/img/hand/hand-below-720.webp" width="1200" height="1600" alt="Платформа в руке, вид снизу, обойма выдвинута" loading="lazy" decoding="async">
+              </picture>
+              <figcaption class="hand__cap">
+                <span class="hand__cap-title">Снизу</span>
+                <span class="hand__cap-text">Обойма выдвинута из рукояти.</span>
+              </figcaption>
+            </figure>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Преимущества перед подвалом: карточки-перевёртыши по образцу Surefire.
+       Спереди иконка, заголовок, подзаголовок; «+» в углу открывает оборот с текстом и ссылкой (perks.js).
+       Тексты — только о том, что есть на сайте. Без JS оборот стоит под лицевой стороной. ===== -->
+  <section class="perks" id="perks" aria-labelledby="perks-title">
+    <h2 class="visually-hidden" id="perks-title">Как купить</h2>
+    <ul class="perks__list">
+      <li class="perks__item">
+        <div class="perks__front">
+          <svg class="perks__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m22 11-1.3-1.3a2.4 2.4 0 0 0-3.4 0L11 16"/><path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2"/><circle cx="13" cy="7" r="1" fill="currentColor"/><rect width="14" height="14" x="8" y="2" rx="2"/></g></svg>
+          <h3 class="perks__title" id="perk-1-title">Видно до покупки</h3>
+          <p class="perks__sub">Слева, справа и снизу</p>
+          <button class="perks__toggle perks__toggle--show" type="button" aria-expanded="false" aria-controls="perk-1" aria-label="Подробнее: видно до покупки" hidden><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 0v10M0 5h10" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        </div>
+        <div class="perks__back" id="perk-1">
+          <p class="perks__text">Платформа в руке с трёх сторон крупным планом: оливковая рамка, кожух с прорезями и рифлёная накладка рукояти.</p>
+          <a class="perks__link" href="#hand">Смотреть снимки</a>
+          <button class="perks__toggle perks__toggle--hide" type="button" aria-controls="perk-1" aria-label="Свернуть: видно до покупки" hidden><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M0 5h10" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        </div>
+      </li>
+      <li class="perks__item">
+        <div class="perks__front">
+          <svg class="perks__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zm1 .27V12"/><path d="M3.29 7 12 12l8.71-5M7.5 4.27l9 5.15"/></g></svg>
+          <h3 class="perks__title" id="perk-2-title">Оплата и доставка</h3>
+          <p class="perks__sub">ЮMoney и СДЭК</p>
+          <button class="perks__toggle perks__toggle--show" type="button" aria-expanded="false" aria-controls="perk-2" aria-label="Подробнее: оплата и доставка" hidden><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 0v10M0 5h10" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        </div>
+        <div class="perks__back" id="perk-2">
+          <p class="perks__text">Оплатите заказ через ЮMoney, отправим СДЭК. Стоимость доставки рассчитается при оформлении.</p>
+          <a class="perks__link" href="checkout.html">Оформить заказ</a>
+          <button class="perks__toggle perks__toggle--hide" type="button" aria-controls="perk-2" aria-label="Свернуть: оплата и доставка" hidden><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M0 5h10" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        </div>
+      </li>
+      <li class="perks__item">
+        <div class="perks__front">
+          <svg class="perks__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2.99 16.34a2 2 0 0 1 .1 1.17l-1.07 3.29a1 1 0 0 0 1.24 1.17l3.41-1a2 2 0 0 1 1.1.09 10 10 0 1 0-4.78-4.72"/></g></svg>
+          <h3 class="perks__title" id="perk-3-title">Ответим до заказа</h3>
+          <p class="perks__sub">Почта, телефон или MAX</p>
+          <button class="perks__toggle perks__toggle--show" type="button" aria-expanded="false" aria-controls="perk-3" aria-label="Подробнее: ответим до заказа" hidden><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 0v10M0 5h10" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        </div>
+        <div class="perks__back" id="perk-3">
+          <p class="perks__text">Спросите об изделии, оплате или доставке. Или оставьте номер в форме ниже, и мы перезвоним.</p>
+          <a class="perks__link" href="#contacts">Оставить заявку</a>
+          <button class="perks__toggle perks__toggle--hide" type="button" aria-controls="perk-3" aria-label="Свернуть: ответим до заказа" hidden><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M0 5h10" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ===== Статьи: лента после «Преимуществ». Плитки те же, что на странице «Статьи» (components/post.css).
+       Родная горизонтальная прокрутка со «щелчком» по плиткам (свайп, тачпад); стрелки и перетаскивание мышью — journal.js.
+       По три плитки на десктопе, по две на планшете, на телефоне — одна с краем следующей. ===== -->
+  <section class="journal" id="journal" aria-labelledby="journal-title">
+    <div class="journal__head">
+      <h2 class="journal__title" id="journal-title">Статьи</h2>
+      <a class="journal__all" href="articles.html">Все статьи</a>
+      <div class="journal__nav" hidden>
+        <button class="journal__arrow" type="button" data-dir="-1" aria-controls="journal-track" aria-label="Предыдущие статьи"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="journal__arrow" type="button" data-dir="1" aria-controls="journal-track" aria-label="Следующие статьи"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="journal__track" id="journal-track" data-lenis-prevent-horizontal role="region" aria-roledescription="карусель" aria-label="Статьи" tabindex="0">
+      <ul class="journal__list">
+          <li class="journal__slide post post--full">
+            <article class="post__card" aria-labelledby="journal-1">
+              <picture class="post__pic">
+                <source type="image/avif" srcset="assets/img/articles/tourist.avif">
+                <img src="assets/img/articles/tourist.webp" width="860" height="1075" alt="" loading="lazy" decoding="async">
+              </picture>
+              <div class="post__body">
+                <p class="post__tag">Изделие</p>
+                <h3 class="post__title" id="journal-1">Платформа Чиж-2 для ПУ-2: кому она нужна</h3>
+                <p class="post__text">Охотникам, рыбакам и туристам: адаптер для пускового устройства ПУ2.</p>
+                <a class="post__more" href="article-chizh-2.html" aria-label="Подробнее: платформа чиж-2 для пу-2: кому она нужна">Подробнее<svg viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5 6 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+              </div>
+            </article>
+          </li>
+          <li class="journal__slide post post--full">
+            <article class="post__card" aria-labelledby="journal-2">
+              <picture class="post__pic">
+                <source type="image/avif" srcset="assets/img/articles/forest-kit.avif">
+                <img src="assets/img/articles/forest-kit.webp" width="860" height="1075" alt="" loading="lazy" decoding="async">
+              </picture>
+              <div class="post__body">
+                <p class="post__tag">Туризм</p>
+                <h3 class="post__title" id="journal-2">Что взять в лес: снаряжение на один день</h3>
+                <p class="post__text">Короткий список, который помещается в небольшой рюкзак.</p>
+                <a class="post__more" href="article-forest-kit.html" aria-label="Подробнее: что взять в лес: снаряжение на один день">Подробнее<svg viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5 6 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+              </div>
+            </article>
+          </li>
+          <li class="journal__slide post post--full">
+            <article class="post__card" aria-labelledby="journal-3">
+              <picture class="post__pic">
+                <source type="image/avif" srcset="assets/img/articles/bear.avif">
+                <img src="assets/img/articles/bear.webp" width="860" height="1075" alt="" loading="lazy" decoding="async">
+              </picture>
+              <div class="post__body">
+                <p class="post__tag">Безопасность</p>
+                <h3 class="post__title" id="journal-3">Как не встретить медведя в походе</h3>
+                <p class="post__text">Шум на тропе, еда отдельно от палатки и спокойный отход.</p>
+                <a class="post__more" href="article-bear.html" aria-label="Подробнее: как не встретить медведя в походе">Подробнее<svg viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5 6 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+              </div>
+            </article>
+          </li>
+          <li class="journal__slide post post--full">
+            <article class="post__card" aria-labelledby="journal-4">
+              <picture class="post__pic">
+                <source type="image/avif" srcset="assets/img/articles/ice-fishing.avif">
+                <img src="assets/img/articles/ice-fishing.webp" width="860" height="1075" alt="" loading="lazy" decoding="async">
+              </picture>
+              <div class="post__body">
+                <p class="post__tag">Рыбалка</p>
+                <h3 class="post__title" id="journal-4">Снаряжение для зимней рыбалки</h3>
+                <p class="post__text">Многослойная одежда, ледоступы, спасалки и термос.</p>
+                <a class="post__more" href="article-ice-fishing.html" aria-label="Подробнее: снаряжение для зимней рыбалки">Подробнее<svg viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5 6 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+              </div>
+            </article>
+          </li>
+          <li class="journal__slide post post--full">
+            <article class="post__card" aria-labelledby="journal-5">
+              <picture class="post__pic">
+                <source type="image/avif" srcset="assets/img/articles/hunting.avif">
+                <img src="assets/img/articles/hunting.webp" width="860" height="1075" alt="" loading="lazy" decoding="async">
+              </picture>
+              <div class="post__body">
+                <p class="post__tag">Охота</p>
+                <h3 class="post__title" id="journal-5">Перед сезоном охоты: что проверить</h3>
+                <p class="post__text">Снаряжение, одежда, связь и документы — до выхода, а не в лесу.</p>
+                <a class="post__more" href="article-hunting-season.html" aria-label="Подробнее: перед сезоном охоты: что проверить">Подробнее<svg viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5 6 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+              </div>
+            </article>
+          </li>
+          <li class="journal__slide post post--cut">
+            <article class="post__card" aria-labelledby="journal-6">
+              <picture class="post__pic">
+                <source type="image/avif" srcset="assets/img/hero/hero-olive-left-1440.avif">
+                <img src="assets/img/hero/hero-olive-left-1440.webp" width="1440" height="1080" alt="" loading="lazy" decoding="async">
+              </picture>
+              <div class="post__body">
+                <p class="post__tag">Выбор</p>
+                <h3 class="post__title" id="journal-6">Платформа для ПУ-2: на что смотреть при выборе</h3>
+                <p class="post__text">Совместимость, посадка в руке, предохранитель и комплектация.</p>
+                <a class="post__more" href="article-choosing-platform.html" aria-label="Подробнее: платформа для пу-2: на что смотреть при выборе">Подробнее<svg viewBox="0 0 8 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5 6 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+              </div>
+            </article>
+          </li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== Подвал ===== -->
+<!-- Повторяет композицию подвала surefire.com: заголовок и заявка по центру, под ними крупно изделие,
+     низ которого перекрывает чёрная полоса; на полосе ссылки и значки каналов, ниже знак и копирайт.
+     Заявке по телефону нужен сервер (будет на OpenCart): пока форма проверяет номер и честно сообщает, что приём заявок не подключён.
+     Каналы — названные заказчиком (почта, телефон, MAX); адреса ещё не предоставлены — заменить href на mailto:…, tel:+7…, ссылку MAX. -->
+<footer class="site-footer" id="contacts" aria-labelledby="footer-title">
+  <div class="site-footer__call">
+    <h2 class="site-footer__title" id="footer-title">Оставьте заявку</h2>
+    <p class="site-footer__lead">Перезвоним и ответим по заказу, оплате и доставке.</p>
+    <form class="site-footer__form" novalidate>
+      <label class="site-footer__label" for="footer-phone">Телефон</label>
+      <input class="site-footer__input" id="footer-phone" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="Телефон" required data-phone aria-describedby="footer-consent">
+      <button class="site-footer__submit" type="submit">Отправить заявку</button>
+      <p class="site-footer__status" role="status"></p>
+      <!-- согласие на обработку персональных данных (152-ФЗ): когда будет политика — сделать ссылкой на неё -->
+      <p class="site-footer__consent" id="footer-consent">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+    </form>
+  </div>
+
+  <!-- изделие поднимается из-за полосы: нижнюю часть закрывает чёрное -->
+  <div class="site-footer__product" aria-hidden="true">
+    <picture>
+      <source type="image/avif" sizes="min(780px, 92vw)" srcset="assets/img/hero/hero-olive-left-960.avif 960w, assets/img/hero/hero-olive-left-1440.avif 1440w">
+      <source type="image/webp" sizes="min(780px, 92vw)" srcset="assets/img/hero/hero-olive-left-960.webp 960w, assets/img/hero/hero-olive-left-1440.webp 1440w">
+      <img src="assets/img/hero/hero-olive-left-960.webp" width="960" height="720" alt="" loading="lazy" decoding="async">
+    </picture>
+  </div>
+
+  <div class="site-footer__bar">
+    <div class="site-footer__row">
+      <nav class="site-footer__links" aria-label="Разделы сайта">
+        <ul>
+          <li><a href="index.html#catalog">Каталог</a></li>
+          <li><a href="index.html#gallery">Галерея</a></li>
+          <li><a href="index.html#video">Видео</a></li>
+          <li><a href="index.html#about">О бренде</a></li>
+          <li><a href="faq.html">Вопросы</a></li>
+          <li><a href="articles.html">Статьи</a></li>
+        </ul>
+      </nav>
+      <ul class="site-footer__social" aria-label="Связаться">
+        <li><a href="index.html#contacts" data-channel="email" aria-label="Почта"><svg viewBox="0 0 24 24" class="is-line" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></a></li>
+        <li><a href="index.html#contacts" data-channel="phone" aria-label="Телефон"><svg viewBox="0 0 24 24" class="is-line" aria-hidden="true" focusable="false"><path d="M5 4h4l1.6 4.2-2.3 1.5a11 11 0 0 0 6 6l1.5-2.3L20 15v4a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></svg></a></li>
+        <li><a href="index.html#contacts" data-channel="max" aria-label="MAX"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M50.76 0.26C78.29 0.26 99.89 22.6 99.89 50.15C99.89 77.7 77.61 99.49 51.02 99.49C41.59 99.49 37.01 98.16 29.65 92.95C29.14 92.59 28.45 92.68 28.02 93.14C22.36 99.18 7.85 103.43 7.19 95.18C7.19 80.79 0 71.45 0 49.88C0 21.55 23.22 0.26 50.76 0.26ZM51.53 24.81C38.46 24.13 28.26 33.2 26.01 47.38C24.15 59.13 27.45 73.45 30.28 74.18C31.48 74.48 34.36 72.28 36.46 70.3C36.85 69.93 37.45 69.86 37.91 70.15C41.18 72.15 44.88 73.65 48.96 73.86C62.37 74.56 74.26 64.06 74.96 50.65C75.66 37.23 64.94 25.5 51.53 24.8V24.81Z"/></svg></a></li>
+      </ul>
+    </div>
+    <div class="site-footer__row site-footer__row--legal">
+      <div class="site-footer__sign">
+        <a class="site-footer__brand" href="index.html" aria-label="Пром. Дизайн Смоленск — на главную"><svg class="site-footer__logo" viewBox="0 0 674.6 201.1" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M516.5 0.5 474 38.8 474 168.1 506.6 201.1 650.5 201.1 674.6 177.2 674.6 146.6 530.9 146.6 530.9 53.7 674.6 53.7 674.6 17.4 657.2 0.5ZM448.2 0.5 316 0.5 239.2 119 239.2 146.6 223.1 146.6 223.1 201.1 365.6 201.1 402.2 146.6 288.9 146.6 288.9 130.5 342.1 49.8 395.1 49.8 395.1 136.8 448.2 136.8ZM0.1 32.8 0.1 201.1 55.8 201.1 55.8 53.7 149.7 53.7 149.7 201.1 208.8 201.1 208.8 0.5 33.2 0.5Z"/><path class="site-footer__dot" d="M464.5 151 418.2 151 385.5 201.1 435 201.1 464.5 158.4Z"/></svg></a>
+        <p class="site-footer__copy">© 2026 Пром. Дизайн Смоленск</p>
+      </div>
+      <ul class="site-footer__links site-footer__links--end">
+        <li><button type="button" data-cart-open aria-controls="cart-panel">Корзина</button></li>
+        <li><a href="checkout.html">Оформление заказа</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== Кнопка связи ===== -->
+<!-- Каналы названы заказчиком: почта, телефон, MAX. Значки круглые и цветные: почта — красный, телефон — зелёный, MAX — фирменный градиент (контур с max.ru). Адреса ещё не предоставлены — пока ссылки ведут на раздел контактов.
+     Заменить: href="mailto:адрес", href="tel:+7…", href="ссылка на канал MAX" -->
+<div class="dock is-away">
+  <ul class="dock__list" id="dock-list">
+    <li><a href="index.html#contacts" data-channel="email"><span>Почта</span><span class="dock__mark dock__mark--mail" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></span></a></li>
+    <li><a href="index.html#contacts" data-channel="phone"><span>Телефон</span><span class="dock__mark dock__mark--phone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h4l1.6 4.2-2.3 1.5a11 11 0 0 0 6 6l1.5-2.3L20 15v4a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></svg></span></a></li>
+    <li><a href="index.html#contacts" data-channel="max"><span>MAX</span><span class="dock__mark dock__mark--brand" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="dock-max-g" x1="8" y1="96" x2="94" y2="6" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3FC6FF"/><stop offset=".48" stop-color="#3A2FF4"/><stop offset="1" stop-color="#9A45E2"/></linearGradient></defs><rect width="100" height="100" rx="50" fill="url(#dock-max-g)"/><path transform="translate(20 20) scale(.6)" fill="#fff" fill-rule="evenodd" d="M50.76 0.26C78.29 0.26 99.89 22.6 99.89 50.15C99.89 77.7 77.61 99.49 51.02 99.49C41.59 99.49 37.01 98.16 29.65 92.95C29.14 92.59 28.45 92.68 28.02 93.14C22.36 99.18 7.85 103.43 7.19 95.18C7.19 80.79 0 71.45 0 49.88C0 21.55 23.22 0.26 50.76 0.26ZM51.53 24.81C38.46 24.13 28.26 33.2 26.01 47.38C24.15 59.13 27.45 73.45 30.28 74.18C31.48 74.48 34.36 72.28 36.46 70.3C36.85 69.93 37.45 69.86 37.91 70.15C41.18 72.15 44.88 73.65 48.96 73.86C62.37 74.56 74.26 64.06 74.96 50.65C75.66 37.23 64.94 25.5 51.53 24.8V24.81Z"/></svg></span>
+</a></li>
+  </ul>
+  <button class="dock__button" type="button" aria-expanded="false" aria-controls="dock-list">
+    <span class="dock__icon" aria-hidden="true">
+      <svg class="dock__chat" viewBox="0 0 24 24"><path d="M4 5.5h16v10.5H10l-4.5 3.5V16H4z"/></svg>
+      <svg class="dock__close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </span>
+    <span class="dock__label">Связаться</span>
+  </button>
+</div>
+</body>
+</html>

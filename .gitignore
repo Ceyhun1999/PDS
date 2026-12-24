@@ -1,0 +1,13 @@
+# системные файлы
+.DS_Store
+
+# рабочие материалы и исходники — не нужны сайту
+codex/
+
+# исходные фото заказчика в корне (на сайте — обработанные копии в assets/img)
+/8wHdO77X.jpg
+/DNxZ_aRb.jpg
+/aiZLeN4E.jpg
+/fhLT97TN.jpg
+/l0YtacZA.jpg
+/woHykeHI.jpg

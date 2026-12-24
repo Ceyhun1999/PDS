@@ -1,0 +1,104 @@
+/* Страница «Статьи»: шесть плиток, как «коллекции» на главной surefire.com.
+   Снимок заказчика во всю плитку, левый верхний угол срезан, по центру внизу — тема, заголовок и подпись белым.
+   Снизу плитку слегка затемняет тень под текстом — только чтобы белый текст читался на светлых снимках.
+   Плитки тёмные (снимки заказчика на белом фоне сливались со страницей). «Подробнее» выдвигает полный текст снизу (articles.js).
+   По три в ряд от 1024px, по две на планшете, столбиком на телефоне. Анимаций нет. */
+
+.posts {
+  padding: calc(var(--header-h) + clamp(2.5rem, 6vw, 5rem)) var(--gutter) clamp(3.5rem, 7vw, 6rem);
+}
+
+.posts__head {
+  display: grid;
+  gap: 1rem 4rem;
+  align-items: end;
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+.posts__title {
+  font: 800 clamp(4rem, 19vw, 11rem)/.78 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: -.01em;
+}
+
+.posts__lead {
+  max-width: 34ch;
+  font: 400 1.0625rem/1.5 var(--font-text);
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+.posts__list {
+  display: grid;
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* плитка статьи — assets/css/components/post.css (общая со слайдером на главной) */
+
+/* ---------- Полный текст статьи ---------- */
+.post__full {
+  padding: 1.5rem 0 0;
+  font: 400 1rem/1.55 var(--font-text);
+  color: var(--text-muted);
+}
+.post__full-title {
+  margin-bottom: .75rem;
+  font: 700 22px/1.15 "Oswald", var(--font-display);
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.post__full p + p { margin-top: .75rem; }
+.post__close { display: none; }
+
+/* с JS: текст выезжает снизу и закрывает снимок; закрытый недоступен (inert) */
+.posts.is-live .post__full {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center; /* если текст длиннее плитки — прокрутка с начала, верх не срезается */
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  overflow-y: auto;
+  background: #657246;
+  color: rgb(255 255 255 / .9);
+  transform: translateY(101%);
+  transition: transform .35s var(--ease-out);
+}
+.posts.is-live .post__full-title { color: #fff; }
+.posts.is-live .is-open .post__full { transform: none; }
+.posts.is-live .post__close {
+  display: inline-flex;
+  align-self: start;
+  align-items: center;
+  height: 40px;
+  margin-top: 1.25rem;
+  padding: 0 24px;
+  border: 1px solid #fff;
+  background: none;
+  color: #fff;
+  font: 700 12px/1 "Exo 2", var(--font-text);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .posts.is-live .post__close:hover { background: #fff; color: #657246; }
+}
+.post__close:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .posts.is-live .post__full { transition: none; }
+}
+
+@media (min-width: 720px) {
+  .posts__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .posts__head { grid-template-columns: auto minmax(0, 1fr); }
+  .posts__lead { padding-bottom: .4em; }
+  .posts__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

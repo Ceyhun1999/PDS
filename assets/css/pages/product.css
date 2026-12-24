@@ -1,0 +1,400 @@
+/* Страница товара «Платформа Чиж-2 для ПУ-2».
+   Десктоп: слева снимки (крупный кадр и ряд миниатюр), справа панель покупки, держится при прокрутке.
+   Снимки заказчика сняты на белом — поэтому кадр стоит на своей плашке: белой для снимков, графитовой для изделия без фона,
+   так изделие не сливается с фоном страницы ни в одной теме. Срезанный левый верхний угол — как у плиток статей.
+   Ниже — описание, особенности и комплектация (текст заказчика), затем аксессуары к этой платформе (картриджи, кобура, кейс): пока места под снимки и цены.
+   Движение: только смена кадра (opacity), при «Меньше движения» без перехода. */
+
+.product {
+  padding: calc(var(--header-h) + clamp(1.5rem, 4vw, 2.5rem)) var(--gutter) clamp(3.5rem, 7vw, 6rem);
+}
+
+/* ---------- Путь ---------- */
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 400 .875rem/1.4 var(--font-text);
+  color: var(--text-muted);
+}
+.crumbs li + li::before { content: "/"; margin-right: .5rem; color: var(--line); }
+.crumbs a { color: var(--text-muted); text-decoration: none; }
+@media (hover: hover) {
+  .crumbs a:hover { color: var(--text); text-decoration: underline; text-underline-offset: .2em; }
+}
+.crumbs [aria-current] { color: var(--text); }
+
+.product__grid {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3rem);
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+}
+@media (min-width: 1024px) {
+  .product__grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(360px, 1fr);
+    gap: clamp(3rem, 5vw, 5.5rem);
+    align-items: start;
+  }
+  .pbuy { position: sticky; top: calc(var(--header-h) + 1.5rem); }
+}
+
+/* ---------- Снимки ---------- */
+.pgal { display: grid; gap: 12px; min-width: 0; }
+
+/* Лента крупных снимков: родная прокрутка со щелчком по кадрам (свайп на телефоне, стрелки, миниатюры).
+   Нажатие на кадр открывает его в Fancybox; листание там и здесь идёт параллельно (product.js). */
+.pgal__stage {
+  --cut: 28px;
+  position: relative;
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut));
+}
+.pgal__track {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.pgal__track::-webkit-scrollbar { display: none; }
+.pgal__slide {
+  flex: 0 0 100%;
+  aspect-ratio: 4 / 3;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  background: #fff;
+}
+.pgal__slide--cut { background: #202325; }
+.pgal__slide[hidden] { display: none; }
+.pgal__link { display: block; width: 100%; height: 100%; cursor: zoom-in; }
+.pgal__link:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+.pgal__link picture, .pgal__link img { display: block; width: 100%; height: 100%; }
+.pgal__link img { object-fit: contain; }
+.pgal__slide--cut img { padding: 4% 6%; }
+/* крупные планы фактуры и маркировки — во весь кадр */
+.pgal__slide--detail img { object-fit: cover; }
+
+.pgal__arrow {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 48px; height: 48px;
+  margin-top: -24px;
+  padding: 0;
+  border: 0;
+  background: rgb(23 25 26 / .72);
+  color: #E8E7E2;
+  cursor: pointer;
+  transition: background-color .15s linear, opacity .15s linear;
+}
+.pgal__arrow--prev { left: 12px; }
+.pgal__arrow--next { right: 12px; }
+.pgal__arrow svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: square; }
+.pgal__arrow:disabled { opacity: 0; pointer-events: none; }
+@media (hover: hover) {
+  .pgal__arrow:hover { background: #657246; }
+}
+.pgal__arrow:focus-visible { outline: 2px solid #E8E7E2; outline-offset: -4px; }
+@media (hover: none) and (max-width: 767.98px) {
+  .pgal__arrow { display: none; } /* на телефоне листают пальцем */
+}
+.pgal__empty {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 1rem 1.25rem;
+  color: #E8E7E2;
+  background: #202325;
+  font: 400 .9375rem/1.4 var(--font-text);
+}
+
+/* Fancybox: цвета темы сайта */
+.fancybox__container {
+  --fancybox-bg: rgb(17 19 20 / .96);
+  --f-button-bg: rgb(232 231 226 / .08);
+  --f-button-hover-bg: #657246;
+  --f-button-color: #E8E7E2;
+  --f-button-border-radius: 0;
+  --f-arrow-bg: rgb(232 231 226 / .08);
+  --f-arrow-hover-bg: #657246;
+  --f-arrow-color: #E8E7E2;
+  --f-arrow-border-radius: 0;
+  --f-close-border-radius: 0;
+  --f-close-button-hover-bg: #657246;
+  --f-counter-border-radius: 0;
+  --f-progressbar-color: #A3B060;
+}
+.fancybox__caption { font: 400 .9375rem/1.4 var(--font-text); }
+
+.pgal__thumbs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(64px, 1fr);
+  gap: 10px;
+  padding: 4px; /* место под рамку выбранного снимка, иначе её обрежет прокрутка */
+  margin: -4px;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.pgal__thumbs::-webkit-scrollbar { display: none; }
+.pgal__thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: #fff;
+  cursor: pointer;
+  outline: 1px solid transparent;
+  outline-offset: -1px;
+  transition: outline-color .15s linear;
+}
+.pgal__thumb[data-kind="cut"] { background: #202325; }
+.pgal__thumb picture, .pgal__thumb img { display: block; width: 100%; height: 100%; }
+.pgal__thumb img { object-fit: cover; }
+.pgal__thumb[data-kind="cut"] img { object-fit: contain; }
+.pgal__thumb[data-kind="cut"] img { padding: 8%; }
+@media (hover: hover) {
+  .pgal__thumb:hover { outline-color: var(--line); }
+}
+.pgal__thumb[aria-current="true"] { outline: 2px solid var(--text); outline-offset: 2px; }
+.pgal__thumb:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Покупка ---------- */
+.pbuy { display: grid; gap: 1.5rem; align-content: start; }
+
+.pbuy__title {
+  font: 800 clamp(2.75rem, 7vw, 4.75rem)/.86 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+.pbuy__lead {
+  max-width: 52ch;
+  font: 400 1.0625rem/1.55 var(--font-text);
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+.pcolor { margin: 0; padding: 0; border: 0; min-width: 0; }
+.pcolor__legend {
+  padding: 0;
+  font: 600 1.25rem/1 var(--font-display);
+  text-transform: uppercase;
+}
+.pcolor__name { color: var(--text-muted); }
+.pcolor__list { display: flex; gap: 10px; margin-top: .875rem; }
+.pcolor__opt {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px; height: 48px;
+  cursor: pointer;
+}
+.pcolor__opt input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.pcolor__chip {
+  width: 36px; height: 36px;
+  background: var(--chip);
+  box-shadow: 0 0 0 1px var(--line-soft) inset;
+}
+/* выбранный цвет — рамка цвета текста вокруг образца */
+.pcolor__opt:has(input:checked) { outline: 2px solid var(--text); outline-offset: -2px; }
+.pcolor__opt:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pcolor__opt.is-todo { cursor: not-allowed; }
+.pcolor__chip--todo {
+  background: repeating-linear-gradient(135deg, transparent 0 5px, var(--line-soft) 5px 6px);
+  box-shadow: 0 0 0 1px var(--line) inset;
+}
+.pcolor__note { margin-top: .5rem; font-size: .875rem; color: var(--text-muted); }
+
+.pbuy__price {
+  font: 700 2rem/1 var(--font-display);
+  text-transform: uppercase;
+}
+
+.pbuy__row { display: flex; gap: 10px; }
+.pbuy__add { flex: 1; }
+
+.qty {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--line);
+}
+.qty button {
+  width: 48px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: 500 1.5rem/1 var(--font-text);
+  cursor: pointer;
+}
+.qty button:disabled { color: var(--line); cursor: default; }
+@media (hover: hover) {
+  .qty button:not(:disabled):hover { background: var(--line-soft); }
+}
+.qty button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.qty__value {
+  display: grid;
+  place-items: center;
+  min-width: 2.5ch;
+  font: 600 1.375rem/1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+.pbuy__status { min-height: 1.4em; margin-top: -1rem; font-size: .9375rem; color: var(--text-muted); }
+
+.pfacts {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line-soft);
+}
+.pfacts > div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; align-items: center; }
+.pfacts dt {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  font: 600 1.125rem/1 var(--font-display);
+  text-transform: uppercase;
+}
+.pfacts dd { margin: 0; color: var(--text-muted); font-size: .9375rem; line-height: 1.4; }
+.pfacts a { color: var(--text); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.pfacts__mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  color: #fff;
+}
+.pfacts__mark svg {
+  width: 17px; height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pfacts__mark--ym svg { width: 32px; height: 32px; stroke: none; }
+.pfacts__mark--cdek { background: #1AB248; }
+.pfacts__mark--ask { background: var(--text); color: var(--bg); }
+
+.pbuy__terms { margin-top: -1rem; max-width: 46ch; font-size: .9375rem; line-height: 1.45; color: var(--text-muted); }
+
+/* ---------- Описание: текст заказчика ----------
+   Десктоп: те же колонки, что у снимков и панели покупки — рассказ под снимками, списки под панелью. */
+.pinfo {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3rem);
+  padding: 0 var(--gutter) clamp(4rem, 8vw, 7rem);
+}
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .pinfo { grid-template-columns: 1fr 1fr; }
+  .pinfo__about { grid-column: 1 / -1; }
+}
+@media (min-width: 1024px) {
+  .pinfo {
+    grid-template-columns: minmax(0, 1.35fr) minmax(360px, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(3rem, 5vw, 5.5rem);
+  }
+  .pinfo__about { grid-row: 1 / 3; }
+}
+.pinfo__title {
+  max-width: 14ch;
+  font: 800 clamp(2.25rem, 6vw, 3.75rem)/.9 var(--font-display);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.pinfo__about p {
+  max-width: 62ch;
+  margin-top: 1.25rem;
+  font: 400 1.0625rem/1.6 var(--font-text);
+  text-wrap: pretty;
+}
+.pinfo__about h2 + p { margin-top: 1.75rem; }
+.pinfo__sub {
+  font: 700 1.5rem/1 var(--font-display);
+  text-transform: uppercase;
+}
+.pinfo__list {
+  display: grid;
+  gap: .625rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  line-height: 1.45;
+}
+.pinfo__list li { display: flex; gap: .75rem; }
+.pinfo__list li::before {
+  content: "";
+  flex: none;
+  width: 8px; height: 8px;
+  margin-top: .5em;
+  background: var(--accent);
+}
+/* комплектация — строки «что — сколько», количество по правому краю */
+.pkit { margin: 1rem 0 0; }
+.pkit > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .75rem 0;
+  border-bottom: 1px solid var(--line-soft);
+  line-height: 1.4;
+}
+.pkit > div:first-child { border-top: 1px solid var(--line-soft); }
+.pkit dd { flex: none; margin: 0; font-variant-numeric: tabular-nums; color: var(--text-muted); }
+.pinfo__note { margin-top: 1rem; font-size: .9375rem; line-height: 1.45; color: var(--text-muted); }
+
+/* ---------- Аксессуары ---------- */
+.accs {
+  padding: 0 var(--gutter) clamp(4rem, 8vw, 7rem);
+}
+.accs__title {
+  font: 800 clamp(2.25rem, 6vw, 3.75rem)/.9 var(--font-display);
+  text-transform: uppercase;
+}
+.accs__list {
+  display: grid;
+  gap: 2.5rem 22px;
+  margin: clamp(1.5rem, 3vw, 2.25rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 640px) { .accs__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.acc { display: grid; gap: .5rem; align-content: start; }
+.acc__pic {
+  --cut: 20px;
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: end start;
+  padding: 1rem;
+  margin-bottom: .5rem;
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut));
+  background: var(--bg-raised);
+  color: var(--text-muted);
+  font-size: .875rem;
+}
+.acc__title { font: 700 1.75rem/1 var(--font-display); text-transform: uppercase; }
+.acc__note { color: var(--text-muted); font-size: .9375rem; }
+.acc__price { font: 600 1.125rem/1.2 var(--font-display); text-transform: uppercase; }
+.acc__add { margin-top: .5rem; }
+.acc__status { min-height: 1.4em; font-size: .875rem; color: var(--text-muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pgal__arrow, .pgal__thumb { transition: none; }
+}

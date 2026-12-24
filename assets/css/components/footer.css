@@ -1,0 +1,259 @@
+/* Подвал — повторяет подвал surefire.com по композиции, размерам и шрифтам.
+   Замеры образца на 1440px: сверху 60px; заголовок Agency FB 900 34px, межбуквенный 0.04em, капс;
+   подпись 16px, отступ 20px; поле 360×50 (фон #F7F7F6, поля 15px) + кнопка 50px высотой, 12px 700 капс, поля 21px;
+   полоса: верхний ряд 55px (сверху 11px), ссылки 12px 700 капс через 30px, значки 18px в квадратах 44px;
+   нижний ряд 120px, копирайт 12px #CCC. Края — 22px.
+   Шрифты образца (Agency FB, Stratum2) платные и без кириллицы, поэтому их ближайшие свободные замены
+   с кириллицей: Oswald (узкий рубленый, вместо Agency FB) и Exo 2 (квадратный, вместо Stratum2). Лежат в проекте.
+   Чёрный — тот же, что у шапки после прокрутки. Внутри полосы тёмная палитра. Движения нет. */
+
+@font-face {
+  font-family: "Oswald";
+  src: url("../../fonts/oswald-cyrillic-wght-normal.woff2") format("woff2");
+  font-weight: 200 700;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Oswald";
+  src: url("../../fonts/oswald-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 700;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Exo 2";
+  src: url("../../fonts/exo-2-cyrillic-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Exo 2";
+  src: url("../../fonts/exo-2-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+.site-footer {
+  --foot-head: "Oswald", "Arial Narrow", sans-serif;
+  --foot-text: "Exo 2", Helvetica, Arial, sans-serif;
+  --foot-edge: 22px;
+  --product-w: min(500px, 80vw);
+  --cut: calc(var(--product-w) * .75 * .46); /* какую часть кадра закрывает полоса */
+  padding-top: 60px;
+  font-family: var(--foot-text);
+}
+
+/* ---------- Заголовок и подписка ---------- */
+.site-footer__call {
+  display: grid;
+  justify-items: center;
+  padding-inline: var(--foot-edge);
+  text-align: center;
+}
+.site-footer__title {
+  font: 700 34px/1.2 var(--foot-head);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.site-footer__lead {
+  margin-bottom: 20px;
+  font-size: 16px;
+  line-height: 1.2;
+  text-wrap: pretty;
+}
+
+.site-footer__form {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) auto;
+  justify-content: center;
+  gap: 0 5px;
+  width: 100%;
+}
+.site-footer__label {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.site-footer__input {
+  min-width: 0;
+  height: 50px;
+  padding: 0 15px;
+  border: 1px solid light-dark(#CFCFCC, rgb(232 231 226 / .25));
+  border-radius: 0;
+  background: light-dark(#F7F7F6, #202325);
+  color: var(--text);
+  font: 400 16px/normal var(--foot-text); /* 16px: iOS не увеличивает страницу при вводе */
+}
+.site-footer__input::placeholder { color: var(--text-muted); }
+/* без обводки вокруг поля: фокус показывает только более тёмная рамка */
+.site-footer__input:focus,
+.site-footer__input:focus-visible { outline: none; border-color: var(--text-muted); }
+.site-footer__input[aria-invalid="true"] { border-color: #C2412D; }
+
+/* выбор страны у телефона (intl-tel-input, phone.js): обёртка встаёт в сетку вместо поля,
+   список стран — в цветах темы; флаг и код страны слева внутри поля */
+.site-footer__form .iti {
+  --iti-border-color: light-dark(#CFCFCC, rgb(232 231 226 / .25));
+  --iti-country-selector-bg: var(--bg);
+  --iti-hover-color: light-dark(rgb(0 0 0 / .06), rgb(255 255 255 / .08));
+  --iti-icon-color: var(--text-muted);
+  --iti-strict-reject-flash-color: rgb(194 65 45 / .14);
+  min-width: 0;
+  width: 100%;
+  color: var(--text);
+}
+.site-footer__form .iti .site-footer__input { width: 100%; }
+.site-footer .iti__selected-country { font: 400 16px/1 var(--foot-text); color: var(--text); }
+.site-footer .iti__selected-country:focus,
+.site-footer .iti__selected-country:focus-visible { outline: none; background: var(--iti-hover-color); }
+.iti__country-selector { color: var(--text); font-family: var(--foot-text, inherit); text-align: left; border-radius: 0; box-shadow: none; }
+.iti__search-input { background: transparent; color: var(--text); border-radius: 0; font-size: 16px; }
+.iti__search-input:focus,
+.iti__search-input:focus-visible { outline: none; box-shadow: none; }
+.iti__dial-code { color: var(--text-muted); }
+
+/* кнопка со срезанным нижним правым углом, как у образца; цвет — фирменная олива вместо красного */
+.site-footer__submit {
+  height: 50px;
+  padding: 0 21px;
+  border: 0;
+  background: #657246;
+  color: #fff;
+  font: 700 12px/50px var(--foot-text);
+  text-transform: uppercase;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color .2s linear;
+}
+.site-footer__submit:hover { background: #55622A; }
+.site-footer__submit:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; clip-path: none; }
+
+.site-footer__status {
+  grid-column: 1 / -1;
+  padding-top: 8px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.site-footer__status:empty { display: none; }
+/* согласие на обработку данных: мелко, под формой; вместе с ним отступ формы снизу — 30px, как у образца */
+.site-footer__consent {
+  grid-column: 1 / -1;
+  padding: 10px 0 30px;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+/* ---------- Изделие: низ закрыт полосой ---------- */
+.site-footer__product {
+  width: var(--product-w);
+  margin: 0 auto calc(-1 * var(--cut));
+  pointer-events: none;
+}
+.site-footer__product img { width: 100%; height: auto; }
+
+/* ---------- Чёрная полоса ---------- */
+.site-footer__bar {
+  color-scheme: dark;
+  position: relative;
+  z-index: 1; /* поверх изделия */
+  padding: 0 var(--foot-edge) env(safe-area-inset-bottom);
+  background: #121212;
+  color: var(--text);
+}
+
+.site-footer__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 30px;
+}
+/* верхний ряд — 55px: ссылки слева, значки справа */
+.site-footer__row:first-child { min-height: 55px; padding-top: 11px; align-items: flex-start; }
+.site-footer__row:first-child .site-footer__links { padding-top: 13px; }
+/* нижний ряд — 120px: знак с копирайтом слева, ссылки справа */
+.site-footer__row--legal { min-height: 120px; }
+
+.site-footer__links,
+.site-footer__links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 30px;
+}
+.site-footer__links a,
+.site-footer__links button {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: 700 12px/1.2 var(--foot-text);
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color .2s linear;
+}
+.site-footer__links a:hover,
+.site-footer__links button:hover { color: var(--accent); }
+
+/* значки каналов — белые, как соцсети у образца: 18px в квадратах 44px */
+.site-footer__social { display: flex; gap: 2px; margin-right: -13px; }
+.site-footer__social a {
+  display: grid;
+  place-items: center;
+  width: 44px; height: 44px;
+  color: var(--text);
+  transition: color .2s linear;
+}
+.site-footer__social a:hover { color: var(--accent); }
+.site-footer__social svg { width: 18px; height: 18px; }
+.site-footer__social svg.is-line {
+  width: 19px; height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.site-footer__sign {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+}
+.site-footer__brand { display: block; color: var(--text); }
+.site-footer__logo { display: block; width: auto; height: 30px; }
+.site-footer__dot { fill: #657246; }
+.site-footer__copy { color: #CCC; font-size: 12px; line-height: 1.2; }
+
+.site-footer a:focus-visible,
+.site-footer__links button:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+/* ---------- Телефон ---------- */
+@media (max-width: 599.98px) {
+  .site-footer__title { font-size: 28px; }
+  .site-footer__form { grid-template-columns: minmax(0, 1fr) auto; }
+  .site-footer__row { flex-direction: column; align-items: flex-start; }
+  .site-footer__row:first-child { padding-block: 20px 8px; }
+  .site-footer__row:first-child .site-footer__links { padding-top: 0; }
+  .site-footer__links { width: 100%; }
+  .site-footer__links ul,
+  .site-footer__links--end { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 30px; width: 100%; }
+  .site-footer__social { margin: 8px 0 0 -13px; }
+  .site-footer__row--legal { gap: 24px; padding-block: 24px 28px; min-height: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer__submit,
+  .site-footer__links a, .site-footer__links button,
+  .site-footer__social a { transition: none; }
+}

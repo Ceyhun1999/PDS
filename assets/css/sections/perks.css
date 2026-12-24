@@ -1,0 +1,161 @@
+/* Преимущества перед подвалом: карточки-перевёртыши, размеры как у Surefire (#slogan-cards-section).
+   Сетка: обёртка до 1486px с полями 22px, промежуток 22px, от 922px — три в ряд; под карточкой 20px, под блоком 50px (30 на телефоне).
+   Лицо: светлая плашка 250px, по центру иконка 50px, заголовок 24px (22 на телефоне) и подзаголовок 16px;
+   срезан левый верхний угол 10px, в правом нижнем — треугольник 43px с «+». Оборот оливковый (у образца красный).
+   Шрифты те же, что в подвале: Oswald вместо Agency FB, Exo 2 вместо Stratum2 (@font-face в footer.css). */
+
+.perks {
+  --perk-face: light-dark(#F7F7F6, #202325);
+  --perk-olive: #657246;
+  --perk-olive-hover: #55622A;
+  margin: 0 auto 30px;
+  padding: 0 22px;
+  max-width: 1486px;
+}
+
+.perks__list {
+  display: grid;
+  gap: 0 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.perks__item {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+/* срезанный левый верхний угол — треугольник цвета страницы */
+.perks__item::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  z-index: 2;
+  border: 10px solid transparent;
+  border-top-color: var(--bg);
+  border-left-color: var(--bg);
+  pointer-events: none;
+}
+
+.perks__front {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 250px;
+  padding: 30px 24px;
+  background: var(--perk-face);
+  text-align: center;
+}
+
+.perks__icon {
+  width: 34px; height: 34px;
+  margin: 8px 0;
+  color: var(--text);
+}
+
+.perks__title {
+  margin: 0;
+  font: 700 22px/1.2 "Oswald", var(--font-display);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.perks__sub {
+  margin: 0;
+  font: 400 16px/1.2 "Exo 2", var(--font-text);
+}
+
+/* оборот: без JS — обычный блок под лицом */
+.perks__back {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  background: var(--perk-olive);
+  color: #fff;
+  text-align: center;
+}
+
+.perks__text {
+  margin: 0 0 20px;
+  max-width: 40ch;
+  font: 400 16px/1.2 "Exo 2", var(--font-text);
+  color: #fff;
+}
+
+.perks__link {
+  display: inline-block;
+  height: 40px;
+  padding: 0 30px;
+  border: 1px solid #fff;
+  color: #fff;
+  font: 700 12px/38px "Exo 2", var(--font-text);
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color .1s linear, color .1s linear;
+}
+@media (hover: hover) {
+  .perks__link:hover { background: #fff; color: var(--perk-olive); }
+}
+.perks__link:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* ---------- С JS: оборот выезжает из правого нижнего угла ---------- */
+.perks.is-live .perks__back {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transform: translate(100%, 100%);
+  transition: transform .1s linear;
+}
+.perks.is-live .is-open .perks__back { transform: none; }
+
+/* треугольник 43px в правом нижнем углу: «+» на лице, «−» на обороте */
+.perks__toggle {
+  position: absolute;
+  right: 0; bottom: 0;
+  width: 43px; height: 43px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.perks__toggle[hidden] { display: none; }
+.perks__toggle::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--perk-olive);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  transition: background-color .1s linear;
+}
+.perks__toggle--show { color: #fff; }
+.perks__toggle--hide { color: var(--perk-olive); }
+.perks__toggle--hide::before { background: var(--perk-face); }
+@media (hover: hover) {
+  .perks__toggle--show:hover::before { background: var(--perk-olive-hover); }
+  .perks__toggle--hide:hover::before { background: #fff; }
+}
+.perks__toggle svg {
+  position: absolute;
+  right: 8px; bottom: 8px;
+  width: 10px; height: 10px;
+}
+.perks__toggle:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
+.perks__toggle--hide:focus-visible { outline-color: #fff; }
+
+@media (min-width: 922px) {
+  .perks { margin-bottom: 50px; }
+  .perks__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .perks__title { font-size: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .perks.is-live .perks__back,
+  .perks__toggle::before,
+  .perks__link { transition: none; }
+}
