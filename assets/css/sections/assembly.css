@@ -1,61 +1,13 @@
-/* Первый экран «сборка при прокрутке». Сцена, название, свет и размеры изделия — из hero.css
-   (страница использует те же классы .hero и is-live / is-wide / is-compact). Здесь только части и шаги. */
+/* Первый экран: целое изделие из шести слоёв и выноски. Сцена, название, свет и размеры изделия — из hero.css
+   (страница использует те же классы .hero и is-live / is-wide / is-compact). Здесь только слои и подписи.
+   Разлёт частей и шаги сборки убраны по просьбе заказчика. */
 
-/* ---------- Шесть наружных частей: в покое лежат друг на друге и дают целое изделие ---------- */
+/* ---------- Шесть слоёв одного снимка: лежат друг на друге и дают целое изделие ---------- */
 .build__part { position: absolute; inset: 0; }
 .build__part img { width: 100%; height: 100%; object-fit: contain; }
 
-/* ---------- Шаги сборки: это последовательность, поэтому список нумерован ---------- */
-.build__steps {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: .5rem 1.5rem;
-  margin-top: 1.5rem;
-  counter-reset: step;
-}
-.build__step {
-  display: flex;
-  align-items: baseline;
-  gap: .5rem;
-  font-size: 1rem;
-  font-weight: 500;
-  line-height: 1.3;
-  counter-increment: step;
-}
-.build__step::before {
-  content: counter(step);
-  font: 700 1.5em/1 var(--font-display);
-  font-variant-numeric: tabular-nums;
-  color: var(--accent);
-}
-
-/* ---------- Сцена ---------- */
-.hero--build.is-live .build__steps {
-  position: absolute;
-  z-index: 3;
-  margin: 0;
-  left: var(--gutter);
-}
-
-/* десктоп: шаги столбиком над подписью в левом нижнем углу */
-.hero--build.is-wide .build__steps {
-  flex-direction: column;
-  bottom: calc(max(clamp(1.25rem, 4svh, 2.5rem), env(safe-area-inset-bottom)) + 3.25rem);
-  gap: .5rem;
-}
-
-/* телефон и планшет: шаги строкой под подписью */
-.hero--build.is-compact .build__steps {
-  right: var(--gutter);
-  justify-content: flex-start;
-  top: calc(var(--top) + var(--word) * .58 + var(--pw) * .75 + 2.75rem);
-  gap: .375rem 1.125rem;
-}
-.hero--build.is-compact .build__step { font-size: .9375rem; }
-
-/* ---------- Выноски после сборки: подписи без снимков, как на чертеже ---------- */
-/* Название крупно тем же узким шрифтом, что «Чиж-2»; под ним одна строка о внешнем виде. */
+/* ---------- Выноски: подписи без снимков, как на чертеже ---------- */
+/* Название крупно тем же узким шрифтом, что «Сыч-2»; под ним одна строка о внешнем виде. */
 .callout { display: grid; gap: .35rem; align-content: start; }
 .callout__title {
   font: 600 clamp(1.5rem, 1rem + 1.3vw, 2.25rem)/1 var(--font-display);
@@ -73,7 +25,7 @@
 
 /* без анимации: подписи списком под изделием */
 .hero--build .callouts { grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 1.5rem 2rem; }
-.hero--build .hero__detail[data-detail="slide"] { grid-column: auto; }
+.hero--build .hero__detail[data-detail="pu2"] { grid-column: auto; }
 
 /* десктоп: колонка справа; вертикальное положение ставит скрипт — напротив своей точки на корпусе */
 .hero--build.is-wide .hero__detail {

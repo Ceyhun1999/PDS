@@ -82,8 +82,8 @@
 }
 
 /* в потоке широкий снимок кожуха занимает две колонки */
-.hero__detail[data-detail="slide"] { grid-column: span 2; }
-.hero.is-live .hero__detail[data-detail="slide"] { grid-column: auto; }
+.hero__detail[data-detail="pu2"] { grid-column: span 2; }
+.hero.is-live .hero__detail[data-detail="pu2"] { grid-column: auto; }
 
 .plate__frame {
   position: relative;
@@ -253,7 +253,7 @@
 .hero.is-wide .plate__frame { flex: none; width: min(100cqh * var(--ar), 56cqw); }
 .hero.is-wide .plate__caption { margin: 0; padding-top: .25rem; }
 
-.hero.is-wide [data-detail="slide"]   { --i: 0; --lx: 60%; }
+.hero.is-wide [data-detail="pu2"]   { --i: 0; --lx: 60%; }
 .hero.is-wide [data-detail="mark"]    { --i: 1; --lx: 64%; }
 .hero.is-wide [data-detail="texture"] { --i: 2; --lx: 66%; }
 .hero.is-wide [data-detail="grip"]    { --i: 3; --lx: 62%; }

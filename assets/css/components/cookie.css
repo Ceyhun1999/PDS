@@ -1,0 +1,74 @@
+/* Уведомление о cookie: плашка внизу слева, не перекрывает кнопку связи справа.
+   Тёмная в обеих темах (как подвал), кнопка — оливковая со срезанным углом, как «Подробнее» у статей.
+   Появляется сдвигом снизу (transform + opacity), при «Меньше движения» — сразу. */
+
+.cookie-note {
+  --notch: 10px;
+  position: fixed;
+  left: var(--gutter);
+  bottom: max(1.5rem, env(safe-area-inset-bottom));
+  z-index: 44; /* под кнопкой связи (45) и панелью корзины */
+  display: flex;
+  align-items: center;
+  gap: 1rem 1.25rem;
+  max-width: min(460px, calc(100vw - 2 * var(--gutter) - 96px)); /* справа место под кнопку «Связаться» */
+  padding: 1rem 1rem 1rem 1.25rem;
+  background: #17191A;
+  color: #E8E7E2;
+  box-shadow: 0 10px 30px rgb(0 0 0 / .25);
+  clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%, 0 14px);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .3s linear, transform .45s var(--ease-out);
+}
+.cookie-note.is-shown { opacity: 1; transform: none; }
+
+.cookie-note__text {
+  margin: 0;
+  font: 400 .875rem/1.45 var(--font-text);
+  color: rgb(232 231 226 / .85);
+}
+.cookie-note__text a {
+  color: #E8E7E2;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .cookie-note__text a:hover { text-decoration-color: #A3B060; text-decoration-thickness: 2px; }
+}
+.cookie-note__text a:focus-visible { outline: 2px solid #E8E7E2; outline-offset: 2px; }
+
+.cookie-note__ok {
+  flex: none;
+  height: 40px;
+  padding: 0 22px;
+  border: 0;
+  background: #657246;
+  color: #fff;
+  font: 700 12px/1 "Exo 2", var(--font-text);
+  text-transform: uppercase;
+  cursor: pointer;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--notch)), calc(100% - var(--notch)) 100%, 0 100%);
+  transition: background-color .15s linear;
+}
+@media (hover: hover) {
+  .cookie-note__ok:hover { background: #55622A; }
+}
+.cookie-note__ok:focus-visible { outline: 2px solid #E8E7E2; outline-offset: 3px; clip-path: none; }
+
+/* телефон: во всю ширину над кнопкой связи */
+@media (max-width: 599.98px) {
+  .cookie-note {
+    right: var(--gutter);
+    bottom: calc(max(1.5rem, env(safe-area-inset-bottom)) + 4.5rem);
+    max-width: none;
+    flex-wrap: wrap;
+  }
+  .cookie-note__ok { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cookie-note, .cookie-note__ok { transition: none; }
+}

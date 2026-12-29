@@ -1,0 +1,150 @@
+/* Страницы «Корзина» и «Оформление заказа».
+   Шапка как у остальных внутренних страниц: крупный заголовок. Ниже две колонки: слева позиции (на оформлении — форма),
+   справа итог, который на широком экране едет вместе с прокруткой. Итог — табличка «что — сколько», как комплектация товара.
+   Шаги оформления пронумерованы: это действительно порядок заполнения. Позиции наполняет cart.js, форму проверяет checkout.js. */
+
+.order {
+  padding: calc(var(--header-h) + clamp(2.5rem, 6vw, 5rem)) var(--gutter) clamp(3.5rem, 7vw, 6rem);
+}
+.order [hidden] { display: none; }
+
+.order__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .75rem 3rem;
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+.order__title {
+  font: 800 clamp(3.5rem, 15vw, 9rem)/.8 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: -.01em;
+}
+.order__title:focus { outline: none; }
+.order--checkout .order__title { font-size: clamp(2.75rem, 11vw, 7rem); }
+.order__lead { padding-bottom: .4em; font-size: 1.0625rem; color: var(--text-muted); }
+
+.order__grid { display: grid; gap: clamp(2.5rem, 5vw, 4rem); align-items: start; }
+@media (min-width: 1024px) {
+  .order__grid { grid-template-columns: minmax(0, 1fr) minmax(320px, 400px); }
+  .order__sum { position: sticky; top: calc(var(--header-h) + 1.5rem); }
+}
+
+/* ---------- Позиции ---------- */
+.order__list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-soft); }
+.order .cart-item { grid-template-columns: clamp(88px, 14vw, 150px) minmax(0, 1fr) auto; gap: clamp(1rem, 2.5vw, 1.75rem); }
+.order .cart-item__pic {
+  --cut: 12px;
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut));
+}
+.order .cart-item__name { font-size: clamp(1.25rem, 2.4vw, 1.625rem); }
+.order__list--short { margin-top: 1rem; }
+.order__list--short .cart-item { grid-template-columns: 72px minmax(0, 1fr) auto; gap: 1rem; padding-block: 1rem; }
+.order__list--short .cart-item__name { font-size: 1.125rem; }
+
+/* ---------- Итог ---------- */
+.order__sum {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--bg-raised);
+}
+.order__sum-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.order__sum-title { font: 800 2rem/1 var(--font-display); text-transform: uppercase; }
+.order__rows { margin: 0; }
+.order__rows > div { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; padding-block: .625rem; }
+.order__rows dt { color: var(--text-muted); }
+.order__rows dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.order__total { margin-top: .375rem; padding-top: 1rem !important; border-top: 1px solid var(--line); }
+.order__total dt { color: var(--text); font-weight: 600; }
+.order__total dd { font: 700 1.75rem/1 var(--font-display); }
+.order__back,
+.order__edit { justify-self: start; color: var(--text); text-decoration: underline; text-underline-offset: .2em; }
+.order__back:hover,
+.order__edit:hover { color: var(--accent); }
+
+/* ---------- Пустая корзина ---------- */
+.order__empty { display: grid; gap: 1rem; justify-items: start; max-width: 40ch; }
+.order__empty-title { font: 700 clamp(1.75rem, 4vw, 2.5rem)/1 var(--font-display); text-transform: uppercase; }
+.order__empty p:not(.order__empty-title) { color: var(--text-muted); }
+
+/* ---------- Форма оформления ---------- */
+.checkout { display: grid; gap: clamp(2.25rem, 5vw, 3.25rem); max-width: 720px; }
+.checkout__part { display: grid; gap: 1.25rem; margin: 0; padding: 0; border: 0; min-width: 0; }
+@media (min-width: 720px) {
+  .checkout__part { grid-template-columns: 1fr 1fr; gap: 1.25rem 1.5rem; }
+  .checkout__part > .checkout__legend,
+  .checkout__part > .checkout__note,
+  .checkout__part > .checkout__pay,
+  .checkout__part > .field:has(textarea) { grid-column: 1 / -1; }
+}
+.checkout__legend {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: .25rem;
+  padding: 0;
+  font: 800 clamp(1.75rem, 3.5vw, 2.25rem)/1 var(--font-display);
+  text-transform: uppercase;
+}
+.checkout__num {
+  display: grid;
+  place-items: center;
+  width: 2.25rem; height: 2.25rem;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 1.375rem;
+  clip-path: polygon(8px 0, 100% 0, 100% 100%, 0 100%, 0 8px);
+}
+
+.field { display: grid; gap: .375rem; min-width: 0; }
+.field__label { font-weight: 500; }
+.field__opt { font-weight: 400; color: var(--text-muted); }
+.field__input {
+  width: 100%;
+  min-height: 52px;
+  padding: .75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem; /* не меньше 16px: iOS не приближает поле */
+}
+.field__input--area { min-height: 96px; resize: vertical; }
+.field__input:hover { border-color: var(--text-muted); }
+.field__input:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
+.field__input[aria-invalid="true"] { border-color: #B3261E; }
+.field .iti { width: 100%; }
+.field__error { font-size: .875rem; color: light-dark(#B3261E, #F2A097); }
+.field__error:empty, .checkout__status:empty { display: none; }
+
+.checkout__note { font-size: .9375rem; color: var(--text-muted); }
+.checkout__pay {
+  justify-self: start;
+  padding: .75rem 1.125rem;
+  border: 1px solid var(--text);
+  font: 700 1.375rem/1 var(--font-display);
+}
+
+.checkout__end { display: grid; gap: 1rem; justify-items: start; }
+.check { display: flex; align-items: center; gap: .75rem; min-height: 44px; cursor: pointer; }
+.check__box { width: 22px; height: 22px; margin: 0; accent-color: var(--accent); }
+.checkout__submit { min-width: min(100%, 280px); }
+.checkout__status { padding: .875rem 1rem; background: var(--bg-raised); }
+.checkout__consent { font-size: .8125rem; color: var(--text-muted); }
+
+/* в «Ваш заказ» колонка узкая: цена уходит под название */
+.order__list--short .cart-item { grid-template-columns: 64px minmax(0, 1fr); }
+.order__list--short .cart-item__price { grid-column: 2; margin-top: -.5rem; font-size: .9375rem; }
+
+/* телефон: цена и «Удалить» уходят под количество, чтобы не наезжать на название */
+@media (max-width: 599px) {
+  .order [data-cart-list]:not(.order__list--short) .cart-item { grid-template-columns: 88px minmax(0, 1fr); }
+  .order [data-cart-list]:not(.order__list--short) .cart-item__side {
+    grid-column: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+}

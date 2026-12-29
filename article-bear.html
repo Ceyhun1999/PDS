@@ -30,9 +30,11 @@
   <link rel="stylesheet" href="assets/css/tokens.css?v=4">
   <link rel="stylesheet" href="assets/css/base.css?v=2">
   <link rel="stylesheet" href="assets/css/components/header.css?v=13">
-  <link rel="stylesheet" href="assets/css/components/cart.css?v=6">
+  <link rel="stylesheet" href="assets/css/components/cart.css?v=8">
   <link rel="stylesheet" href="assets/css/components/dock.css?v=4">
-  <link rel="stylesheet" href="assets/css/components/footer.css?v=10">
+  <link rel="stylesheet" href="assets/css/components/cookie.css?v=1">
+  <link rel="stylesheet" href="assets/css/components/footer.css?v=14">
+  <link rel="stylesheet" href="assets/css/components/post.css?v=1">
   <link rel="stylesheet" href="assets/css/pages/article.css?v=1">
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
@@ -40,11 +42,12 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.31/dist/lenis.min.js" defer></script>
   <script src="assets/js/smooth-scroll.js?v=2" defer></script>
   <script src="assets/js/header.js?v=7" defer></script>
-  <script src="assets/js/cart.js?v=2" defer></script>
+  <script src="assets/js/cart.js?v=4" defer></script>
   <script src="assets/js/dock.js?v=3" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.5.13/dist/js/intlTelInput.min.js" defer></script>
   <script src="assets/js/phone.js?v=2" defer></script>
   <script src="assets/js/footer.js?v=3" defer></script>
+  <script src="assets/js/cookie-notice.js?v=1" defer></script>
   <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Как не встретить медведя в походе", "description": "Медведь чаще всего избегает людей и уходит сам, если заранее слышит или чует человека. Большинство неприятных встреч случаются, когда зверя застают врасплох.", "image": "assets/img/articles/bear-wide.webp", "inLanguage": "ru", "publisher": {"@type": "Organization", "name": "Пром. Дизайн Смоленск"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "index.html"}, {"@type": "ListItem", "position": 2, "name": "Статьи", "item": "articles.html"}, {"@type": "ListItem", "position": 3, "name": "Как не встретить медведя в походе"}]}]</script>
 </head>
 <body>
@@ -61,9 +64,9 @@
     <nav class="site-nav" aria-label="Разделы сайта">
       <ul class="site-nav__list">
         <li><a class="site-nav__link" href="index.html#catalog"><span class="site-nav__clip"><span class="site-nav__roll" data-label="Каталог">Каталог</span></span></a></li>
-        <li><a class="site-nav__link" href="index.html#gallery"><span class="site-nav__clip"><span class="site-nav__roll" data-label="Галерея">Галерея</span></span></a></li>
-        <li><a class="site-nav__link" href="index.html#video"><span class="site-nav__clip"><span class="site-nav__roll" data-label="Видео">Видео</span></span></a></li>
-        <li><a class="site-nav__link" href="index.html#about"><span class="site-nav__clip"><span class="site-nav__roll" data-label="О бренде">О бренде</span></span></a></li>
+        <li><a class="site-nav__link" href="gallery.html"><span class="site-nav__clip"><span class="site-nav__roll" data-label="Галерея">Галерея</span></span></a></li>
+        <li><a class="site-nav__link" href="docs.html"><span class="site-nav__clip"><span class="site-nav__roll" data-label="Документы">Документы</span></span></a></li>
+        <li><a class="site-nav__link" href="about.html"><span class="site-nav__clip"><span class="site-nav__roll" data-label="О бренде">О бренде</span></span></a></li>
         <li><a class="site-nav__link" href="faq.html"><span class="site-nav__clip"><span class="site-nav__roll" data-label="Вопросы">Вопросы</span></span></a></li>
         <li><a class="site-nav__link" href="articles.html" aria-current="page"><span class="site-nav__clip"><span class="site-nav__roll" data-label="Статьи">Статьи</span></span></a></li>
         <li><a class="site-nav__link" href="contacts.html"><span class="site-nav__clip"><span class="site-nav__roll" data-label="Контакты">Контакты</span></span></a></li>
@@ -76,9 +79,9 @@
         <svg class="theme-switch__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
         <svg class="theme-switch__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
       </button>
-      <button class="header-link cart-link" type="button" aria-label="Корзина, 0 товаров" aria-controls="cart-panel" aria-expanded="false" data-cart-open>
+      <a class="header-link cart-link" href="cart.html" aria-label="Корзина, 0 товаров" data-cart-link>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 8h15l-1.2 12.5H5.7z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/></svg><span class="cart-link__count" aria-hidden="true">0</span>
-      </button>
+      </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
         <span class="menu-toggle__label">Меню</span>
         <span class="menu-toggle__icon" aria-hidden="true"><i></i><i></i></span>
@@ -104,9 +107,9 @@
       <nav class="site-menu__nav" aria-label="Разделы сайта">
         <ul class="site-menu__list">
           <li class="site-menu__item"><a class="site-menu__link" style="--i: 0" href="index.html#catalog">Каталог</a></li>
-          <li class="site-menu__item"><a class="site-menu__link" style="--i: 1" href="index.html#gallery">Галерея</a></li>
-          <li class="site-menu__item"><a class="site-menu__link" style="--i: 2" href="index.html#video">Видео</a></li>
-          <li class="site-menu__item"><a class="site-menu__link" style="--i: 3" href="index.html#about">О бренде</a></li>
+          <li class="site-menu__item"><a class="site-menu__link" style="--i: 1" href="gallery.html">Галерея</a></li>
+          <li class="site-menu__item"><a class="site-menu__link" style="--i: 2" href="docs.html">Документы</a></li>
+          <li class="site-menu__item"><a class="site-menu__link" style="--i: 3" href="about.html">О бренде</a></li>
           <li class="site-menu__item"><a class="site-menu__link" style="--i: 4" href="faq.html">Вопросы</a></li>
           <li class="site-menu__item"><a class="site-menu__link" style="--i: 5" href="articles.html" aria-current="page">Статьи</a></li>
           <li class="site-menu__item"><a class="site-menu__link" style="--i: 6" href="contacts.html">Контакты</a></li>
@@ -116,31 +119,6 @@
   </dialog>
 </header>
 
-<!-- ===== Корзина: панель справа ===== -->
-<dialog class="cart-panel" id="cart-panel" aria-labelledby="cart-title" data-lenis-prevent>
-  <div class="cart-panel__in">
-    <div class="cart-panel__head">
-      <h2 class="cart-panel__title" id="cart-title">Корзина</h2>
-      <button class="icon-button cart-panel__close" type="button" aria-label="Закрыть корзину">
-        <svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" fill="none"/></svg>
-      </button>
-    </div>
-    <div class="cart-panel__body">
-      <div class="cart-panel__empty">
-        <p class="cart-panel__empty-title">Корзина пуста</p>
-        <p>Выберите изделие в каталоге — оно появится здесь.</p>
-        <a class="button button--line" href="index.html#catalog">Перейти в каталог</a>
-      </div>
-      <ul class="cart-panel__list" hidden></ul>
-    </div>
-    <div class="cart-panel__foot" hidden>
-      <p class="cart-panel__total"><span class="cart-panel__total-label">Итого</span> <span class="cart-panel__total-value">Уточняется</span></p>
-      <p class="cart-panel__note">Стоимость доставки СДЭК рассчитается при оформлении.</p>
-      <!-- checkout.html — оформление заказа, будет свёрстано отдельно; в OpenCart это checkout/checkout -->
-      <a class="button" href="checkout.html">Оформить заказ</a>
-    </div>
-  </div>
-</dialog>
 
 <main id="main">
   <!-- ===== Статья ===== собрана article-build.py из данных статьи; общие части страницы — как у «Статей».
@@ -262,11 +240,11 @@
       <nav class="site-footer__links" aria-label="Разделы сайта">
         <ul>
           <li><a href="index.html#catalog">Каталог</a></li>
-          <li><a href="index.html#gallery">Галерея</a></li>
-          <li><a href="index.html#video">Видео</a></li>
-          <li><a href="index.html#about">О бренде</a></li>
+          <li><a href="gallery.html">Галерея</a></li>
+          <li><a href="about.html">О бренде</a></li>
           <li><a href="faq.html">Вопросы</a></li>
           <li><a href="articles.html">Статьи</a></li>
+          <li><a href="docs.html">Документы</a></li>
         </ul>
       </nav>
       <ul class="site-footer__social" aria-label="Связаться">
@@ -279,10 +257,13 @@
       <div class="site-footer__sign">
         <a class="site-footer__brand" href="index.html" aria-label="Пром. Дизайн Смоленск — на главную"><svg class="site-footer__logo" viewBox="0 0 674.6 201.1" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M516.5 0.5 474 38.8 474 168.1 506.6 201.1 650.5 201.1 674.6 177.2 674.6 146.6 530.9 146.6 530.9 53.7 674.6 53.7 674.6 17.4 657.2 0.5ZM448.2 0.5 316 0.5 239.2 119 239.2 146.6 223.1 146.6 223.1 201.1 365.6 201.1 402.2 146.6 288.9 146.6 288.9 130.5 342.1 49.8 395.1 49.8 395.1 136.8 448.2 136.8ZM0.1 32.8 0.1 201.1 55.8 201.1 55.8 53.7 149.7 53.7 149.7 201.1 208.8 201.1 208.8 0.5 33.2 0.5Z"/><path class="site-footer__dot" d="M464.5 151 418.2 151 385.5 201.1 435 201.1 464.5 158.4Z"/></svg></a>
         <p class="site-footer__copy">© 2026 Пром. Дизайн Смоленск</p>
+        <p class="site-footer__copy site-footer__credit">Сайт разработан <a href="https://jeywastudio.com/" target="_blank" rel="noopener">Jeywa Studio</a></p>
       </div>
       <ul class="site-footer__links site-footer__links--end">
-        <li><button type="button" data-cart-open aria-controls="cart-panel">Корзина</button></li>
+        <li><a href="cart.html">Корзина</a></li>
         <li><a href="checkout.html">Оформление заказа</a></li>
+        <li><a href="cookies.html">Политика cookie</a></li>
+        <li><a href="sitemap.html">Карта сайта</a></li>
       </ul>
     </div>
   </div>

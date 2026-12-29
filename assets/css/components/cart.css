@@ -1,4 +1,5 @@
-/* Кабинет и корзина в шапке + панель корзины справа. Состояния ставит cart.js. */
+/* Корзина в шапке (ссылка на cart.html со счётчиком), строка позиции для страниц «Корзина» и «Оформление заказа», кнопки.
+   Наполняет cart.js. */
 
 /* ---------- Ссылки в шапке ---------- */
 .header-link {
@@ -41,77 +42,6 @@
   to { transform: none; opacity: 1; }
 }
 
-/* ---------- Панель корзины ---------- */
-.cart-panel {
-  position: fixed;
-  inset: 0;
-  width: 100%; max-width: none;
-  height: 100%; max-height: none;
-  margin: 0; padding: 0;
-  border: 0;
-  background: none;
-  overflow: hidden;
-  overscroll-behavior: contain;
-}
-.cart-panel::backdrop { background: transparent; }
-
-/* затемнение — отдельный слой, меняется только прозрачность */
-.cart-panel::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgb(10 12 10 / .45);
-  opacity: 0;
-  transition: opacity .35s linear;
-}
-.cart-panel.is-open::before { opacity: 1; }
-
-.cart-panel__in {
-  position: absolute;
-  top: 0; right: 0; bottom: 0;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  width: min(460px, 100%);
-  background: var(--bg);
-  color: var(--text);
-  transform: translateX(100%);
-  transition: transform .45s var(--ease-out);
-}
-.cart-panel.is-open .cart-panel__in { transform: none; }
-
-.cart-panel__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: var(--header-h);
-  padding-inline: clamp(1.25rem, 3vw, 2rem);
-  border-bottom: 1px solid var(--line-soft);
-}
-
-.cart-panel__title {
-  font: 800 2.25rem/1 var(--font-display);
-  text-transform: uppercase;
-  translate: 0 .05em;
-}
-
-.cart-panel__close { margin-right: -10px; }
-
-.cart-panel__body {
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 0 clamp(1.25rem, 3vw, 2rem);
-}
-
-/* пустая корзина: что делать дальше */
-.cart-panel__empty {
-  display: grid;
-  gap: .75rem;
-  align-content: start;
-  padding-top: 2.5rem;
-}
-.cart-panel__empty-title { font: 600 1.75rem/1.05 var(--font-display); text-transform: uppercase; }
-.cart-panel__empty p { color: var(--text-muted); }
-
 /* ---------- Позиция ---------- */
 .cart-item {
   display: grid;
@@ -126,6 +56,7 @@
 .cart-item__name { font: 600 1.25rem/1.05 var(--font-display); text-transform: uppercase; overflow-wrap: anywhere; }
 .cart-item__variant { font-size: .875rem; color: var(--text-muted); }
 .cart-item__variant:empty { display: none; }
+.cart-item__count { font-size: .875rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 
 .cart-item__qty {
   display: inline-grid;
@@ -164,18 +95,6 @@
   cursor: pointer;
 }
 .cart-item__remove:hover { color: var(--text); }
-
-/* ---------- Итог ---------- */
-.cart-panel__foot {
-  display: grid;
-  gap: 1rem;
-  padding: 1.25rem clamp(1.25rem, 3vw, 2rem) max(1.25rem, env(safe-area-inset-bottom));
-  border-top: 1px solid var(--line-soft);
-}
-.cart-panel__total { display: flex; justify-content: space-between; align-items: baseline; }
-.cart-panel__total-label { color: var(--text-muted); }
-.cart-panel__total-value { font: 600 1.75rem/1 var(--font-display); font-variant-numeric: tabular-nums; }
-.cart-panel__note { font-size: .8125rem; color: var(--text-muted); }
 
 /* главное действие: сплошная плашка цвета текста — так же выглядит выбранная тема в капсуле */
 .button {
@@ -223,10 +142,11 @@
 .hand__arrow:hover { --notch-line: var(--text); }
 
 @media (prefers-reduced-motion: reduce) {
-  .cart-panel::before,
-  .cart-panel__in { transition: none; }
   .cart-link__count.is-bumped { animation: none; }
 }
 
-/* скрытые части панели: атрибут hidden важнее display у блоков */
-.cart-panel [hidden] { display: none; }
+/* название и фото ведут на страницу товара */
+.cart-item__pic { display: block; }
+.cart-item__link { color: inherit; text-decoration: none; }
+.cart-item__link:hover { color: var(--accent); }
+.cart-item__link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

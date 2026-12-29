@@ -1,12 +1,11 @@
-// Первый экран: изделие собирается при прокрутке.
-// Шесть наружных частей вырезаны из одного снимка: рамка, накладка рукояти, кожух, предохранитель,
-// кнопка сброса обоймы, обойма (видимое основание). Блок закрепляется, прокрутка по очереди ставит части на место,
-// затем по собранному изделию проходит свет. Дальше, как на главной: изделие приближается и уходит влево,
+// Первый экран: целое изделие и выноски при прокрутке.
+// Изделие собрано из шести слоёв одного снимка (рамка, накладка рукояти, кожух, предохранитель, кнопка сброса обоймы,
+// обойма) и стоит целым: разлёт частей убран по просьбе заказчика (2026-12-29).
+// Блок закрепляется: по изделию проходит свет, затем оно приближается и уходит влево,
 // от шести точек на корпусе по очереди тянутся линии к подписям справа (как на чертеже), затем цвета корпуса.
-// В конце крупные планы уходят, изделие возвращается в центр, название выходит на полную яркость.
-// На телефоне и планшете подписи едут лентой внизу, линий нет.
-// Шаги слева загораются, когда часть встала на место. Прокрутка назад проходит всё в обратном порядке.
-// Без GSAP, на низких экранах и при «Меньше движения» изделие сразу собрано. Движутся только transform и opacity.
+// В конце подписи уходят, изделие возвращается в центр, название выходит на полную яркость.
+// На телефоне и планшете подписи едут лентой внизу, линий нет. Прокрутка назад проходит всё в обратном порядке.
+// Без GSAP, на низких экранах и при «Меньше движения» всё сразу на месте. Движутся только transform и opacity.
 (() => {
   const root = document.documentElement;
   const hero = document.querySelector('.hero--build');
@@ -19,12 +18,12 @@
   const stage = $('.hero__stage');
   const word = $('.hero__word');
   const lead = $('.hero__lead');
+  const title = $('.hero__title');
   const product = $('.hero__product');
   const productIn = $('.hero__product-in');
   const shadow = $('.hero__shadow');
   const sweep = $('.hero__sweep i');
   const key = $('.hero__key');
-  const steps = $('.build__steps');
   const strip = $('.hero__details');
   const colors = $('.hero__colors');
   const details = [...hero.querySelectorAll('.hero__detail')].map((el) => {
@@ -37,83 +36,42 @@
       end: $(`.hero__end[data-for="${name}"]`),
     };
   });
-  const part = (name) => $(`.build__part--${name}`);
-  const step = (name) => $(`.build__step[data-step="${name}"]`);
   const scrub = (s) => window.pdsScroll?.scrub(s) ?? s;
-  const DIM = 0.35; // яркость шага, чья часть ещё не на месте
 
-  // Первый показ: части проявляются уже разнесёнными, один раз за загрузку
+  // Первый показ: изделие и подпись проявляются, один раз за загрузку
   let introDone = false;
   function intro() {
     introDone = true;
-    gsap.set([productIn, word, lead], { autoAlpha: 0 });
+    // проявляется заголовок целиком: яркостью самой подписи управляет только сцена,
+    // иначе при открытии страницы посреди сцены подпись могла остаться скрытой
+    gsap.set([productIn, title, word], { autoAlpha: 0 });
     releaseGuard();
     gsap.to(productIn, { autoAlpha: 1, duration: 1.4, ease: 'power2.out' });
-    gsap.to(lead, { autoAlpha: 1, duration: 0.8, delay: 0.4 });
+    gsap.to(title, { autoAlpha: 1, duration: 0.8, delay: 0.4 });
     gsap.set(word, { visibility: 'inherit' }); // яркость названия дальше ведёт сцена
   }
 
-  // Части: откуда приходят (смещение в процентах кадра изделия, поворот, масштаб), вокруг какой точки вращаются
-  // и когда встают на место (в условных единицах шкалы сцены). Порядок = порядок шагов в списке.
-  const PARTS = [
-    { name: 'sleeve',  origin: '67% 68%', at: 0.5, dur: 1.8, wide: { xPercent: 46,  yPercent: 5,   rotation: 14,  scale: 1.06 }, compact: { xPercent: 18,  yPercent: 12,  rotation: 10,  scale: 1.04 } },
-    { name: 'slide',   origin: '48% 12%', at: 1.8, dur: 2.2, wide: { xPercent: -8,  yPercent: -22, rotation: -7,  scale: 1.05 }, compact: { xPercent: -4,  yPercent: -24, rotation: -6,  scale: 1.04 } },
-    { name: 'safety',  origin: '56% 25%', at: 3.5, dur: 1.5, wide: { xPercent: 50,  yPercent: -30, rotation: 60,  scale: 1.3  }, compact: { xPercent: 33,  yPercent: -24, rotation: 50,  scale: 1.25 } },
-    { name: 'release', origin: '55% 35%', at: 4.6, dur: 1.5, wide: { xPercent: -62, yPercent: -4,  rotation: -40, scale: 1.25 }, compact: { xPercent: -39, yPercent: 26,  rotation: -35, scale: 1.2  } },
-    { name: 'mag',     origin: '73% 95%', at: 5.8, dur: 1.4, wide: { xPercent: -4,  yPercent: 12,  rotation: 0,   scale: 1    }, compact: { xPercent: 4,   yPercent: 16,  rotation: 0,   scale: 1    } },
-  ];
-  const HOME = { x: 0, xPercent: 0, yPercent: 0, rotation: 0, scale: 1 };
-  // Крайние части стартуют у самого края экрана (с отступом), а не на фиксированном проценте:
-  // так разлёт максимальный на любой ширине и ничего не обрезается. frac — край видимой части в долях кадра изделия.
-  const EDGE = { sleeve: { side: 'right', frac: 0.84 }, release: { side: 'left', frac: 0.47 } };
-  const toEdge = (name) => () => {
-    const e = EDGE[name], box = product.getBoundingClientRect();
-    const margin = Math.max(16, innerWidth * 0.035);
-    return e.side === 'right'
-      ? Math.max(0, innerWidth - margin - (box.left + box.width * e.frac))
-      : Math.min(0, margin - (box.left + box.width * e.frac));
-  };
-
-  // Сборка: общая часть для десктопа и телефона. Возвращает таймлайн; выноски дописываются после неё.
-  const BUILT = 7.4; // к этому моменту шкалы все части на месте
-  function assembly(tl, wide) {
-    const seat = (at) => tl // короткая «посадка»: рамка чуть проседает и возвращается
-      .to(part('frame'), { y: 4, duration: 0.1, ease: 'power1.out' }, at)
-      .to(part('frame'), { y: 0, duration: 0.3, ease: 'power2.out' }, at + 0.1);
-    const lift = () => -0.08 * innerHeight; // пока идёт сборка, изделие приподнято: снизу есть место для обоймы
-
+  // Начало сцены: название приглушено, по целому изделию проходит свет
+  const BUILT = 2; // к этому моменту шкалы свет прошёл
+  function opening(tl) {
     tl.fromTo(word, { autoAlpha: 0.1, yPercent: 6 }, { autoAlpha: 0.1, yPercent: 6, duration: 0.01 }, 0)
-      .fromTo(shadow, { autoAlpha: 0.25 }, { autoAlpha: 1, duration: BUILT }, 0)
-      .fromTo(product, { y: lift }, { y: lift, duration: 0.01 }, 0)
-      // 1. рамка
-      .fromTo(part('frame'), { yPercent: 5, scale: 0.97 }, { yPercent: 0, scale: 1, duration: 1, ease: 'power2.out' }, 0)
-      .fromTo(step('frame'), { opacity: DIM }, { opacity: 1, duration: 0.4 }, 0.5);
-    // 2–6. остальные части по очереди
-    PARTS.forEach((p) => {
-      const el = part(p.name);
-      gsap.set(el, { transformOrigin: p.origin });
-      const from = { ...(wide ? p.wide : p.compact) };
-      if (EDGE[p.name]) { from.xPercent = 0; from.x = toEdge(p.name); }
-      tl.fromTo(el, from, { ...HOME, duration: p.dur, ease: 'power2.inOut' }, p.at)
-        .fromTo(step(p.name), { opacity: DIM }, { opacity: 1, duration: 0.4 }, p.at + p.dur - 0.3);
-      seat(p.at + p.dur - 0.05);
-    });
-    // свет по собранному изделию
-    tl.fromTo(sweep, { xPercent: -130, skewX: -16, opacity: 0 }, { opacity: 1, duration: 0.1 }, BUILT)
-      .to(sweep, { xPercent: 330, duration: 1.8, ease: 'power1.inOut' }, BUILT)
-      .to(sweep, { opacity: 0, duration: 0.1 }, BUILT + 1.8);
+      // подпись в начале сцены видна всегда, даже если страница открылась посреди сцены
+      .fromTo(lead, { autoAlpha: 1, y: 0 }, { autoAlpha: 1, y: 0, duration: 0.01 }, 0)
+      .fromTo(sweep, { xPercent: -130, skewX: -16, opacity: 0 }, { opacity: 1, duration: 0.1 }, 0.1)
+      .to(sweep, { xPercent: 330, duration: 1.8, ease: 'power1.inOut' }, 0.1)
+      .to(sweep, { opacity: 0, duration: 0.1 }, 1.9);
   }
 
-  // Финал для обоих режимов: изделие в исходном кадре, название на полной яркости, подпись и шаги на месте
+  // Финал для обоих режимов: изделие в исходном кадре, название на полной яркости, подпись на месте
   function finale(tl, at) {
     tl.to(product, { x: 0, y: 0, scale: 1, duration: 2.4, ease: 'power2.inOut' }, at)
       .to(key, { x: 0, y: 0, duration: 2.4, ease: 'power2.inOut' }, at)
       .to(word, { xPercent: 0, yPercent: 0, autoAlpha: 1, duration: 2.4, ease: 'power2.inOut' }, at)
-      .to([lead, steps], { autoAlpha: 1, y: 0, duration: 0.8 }, at + 1.8)
+      .to(lead, { autoAlpha: 1, y: 0, duration: 0.8 }, at + 1.8)
       .to({}, { duration: 0.4 }); // короткая пауза на собранном изделии перед следующим блоком
   }
 
-  // ---------- Десктоп: сборка, затем выноски справа ----------
+  // ---------- Десктоп: свет, затем выноски справа ----------
   function wideScene() {
     const shift = { x: () => -0.2 * innerWidth, y: () => -0.17 * innerHeight, scale: 1.25 };
 
@@ -162,19 +120,19 @@
       defaults: { ease: 'none' },
       scrollTrigger: {
         trigger: hero, pin: stage, start: 'top top',
-        end: () => '+=' + innerHeight * 7,
+        end: () => '+=' + innerHeight * 5,
         scrub: scrub(0.5),
         invalidateOnRefresh: true,
       },
     });
-    assembly(tl, true);
+    opening(tl);
 
-    // Приближение: изделие уходит влево, шаги и подпись уступают место выноскам
+    // Приближение: изделие уходит влево, подпись уступает место выноскам
     const T = BUILT + 1.2;
     tl.to(product, { ...shift, duration: 3, ease: 'power1.inOut' }, T)
       .to(key, { x: shift.x, y: shift.y, duration: 3, ease: 'power1.inOut' }, T)
       .to(word, { xPercent: -6, yPercent: -12, duration: 3, ease: 'power1.inOut' }, T)
-      .fromTo([lead, steps], { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -16, duration: 0.8, immediateRender: false }, T);
+      .fromTo(lead, { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -16, duration: 0.8, immediateRender: false }, T);
     // Выноски по очереди: точка, линия, подпись
     details.forEach((d, i) => {
       const at = T + 2.4 + i * 0.75;
@@ -194,25 +152,25 @@
     return () => ScrollTrigger.removeEventListener('refresh', measure);
   }
 
-  // ---------- Телефон и планшет: сборка, затем лента крупных планов внизу ----------
+  // ---------- Телефон и планшет: свет, затем лента подписей внизу ----------
   function compactScene() {
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
         trigger: hero, pin: stage, start: 'top top',
-        end: () => '+=' + innerHeight * 6,
+        end: () => '+=' + innerHeight * 4.5,
         scrub: scrub(0.4),
         invalidateOnRefresh: true,
       },
     });
-    assembly(tl, false);
+    opening(tl);
 
     const T = BUILT + 1;
     const lift = () => -0.12 * innerHeight;
     tl.to(product, { y: lift, scale: 1.05, duration: 2.5, ease: 'power1.inOut' }, T)
       .to(key, { y: lift, duration: 2.5, ease: 'power1.inOut' }, T)
       .to(word, { yPercent: -20, autoAlpha: 0.12, duration: 2.5, ease: 'power1.inOut' }, T)
-      .fromTo([lead, steps], { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.6, immediateRender: false }, T)
+      .fromTo(lead, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.6, immediateRender: false }, T)
       // лента подписей проходит справа налево и останавливается на цветах корпуса
       .fromTo(strip, { x: () => innerWidth }, { x: () => innerWidth - strip.offsetWidth, duration: 8 }, T + 0.4)
       .to(strip, { x: () => -strip.offsetWidth, duration: 1.6, ease: 'power1.in' }, T + 9);

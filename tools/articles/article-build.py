@@ -22,7 +22,7 @@ def hero(a):
     return '''<figure class="article__hero article__hero--product">
       <picture>
         <source type="image/avif" srcset="assets/img/hero/hero-olive-left-1440.avif">
-        <img src="assets/img/hero/hero-olive-left-1440.webp" width="1440" height="1080" alt="Платформа Чиж-2: оливковая рамка, чёрный кожух, накладка на рукояти" fetchpriority="high">
+        <img src="assets/img/hero/hero-olive-left-1440.webp" width="1440" height="1080" alt="Платформа Сыч-2: оливковая рамка, чёрный кожух, накладка на рукояти" fetchpriority="high">
       </picture>
     </figure>'''
 

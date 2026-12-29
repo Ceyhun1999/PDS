@@ -1,0 +1,113 @@
+/* Страница «Галерея»: снимки изделия от заказчика.
+   Шапка как у «Документов»: крупный заголовок и пояснение. Ниже стена снимков: ряды одной высоты, плитки разной ширины
+   по ориентации кадра (широкий — полряда, вертикальный — четверть, длинный — три четверти), крупные кадры чередуют сторону.
+   Вырезанное изделие стоит на графитовой плашке, снимки заполняют плитку. Угол срезан, как у плиток статей и рамок документов.
+   Наведение: снимок чуть приближается, подпись оливковая. Нажатие открывает снимок крупно (gallery.js, Fancybox). */
+
+.gal {
+  padding: calc(var(--header-h) + clamp(2.5rem, 6vw, 5rem)) var(--gutter) clamp(3.5rem, 7vw, 6rem);
+}
+
+.gal__head {
+  display: grid;
+  gap: 1rem 4rem;
+  align-items: end;
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+}
+.gal__title {
+  font: 800 clamp(4rem, 19vw, 11rem)/.78 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: -.01em;
+}
+.gal__lead {
+  max-width: 34ch;
+  font: 400 1.0625rem/1.5 var(--font-text);
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+/* ---------- Стена: до 1024px две колонки, дальше двенадцать ---------- */
+.gal__wall {
+  --row: clamp(200px, 52vw, 380px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  grid-auto-flow: row dense;
+  gap: clamp(1.5rem, 3vw, 2.25rem) clamp(.75rem, 2vw, 1.375rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.g { min-width: 0; }
+.g--wide, .g--long { grid-column: span 2; }
+.g--half-sm { grid-column: span 1; }
+
+@media (min-width: 1024px) {
+  .gal__head { grid-template-columns: auto minmax(0, 1fr); }
+  .gal__lead { padding-bottom: .4em; }
+  .gal__wall { --row: clamp(340px, 31vw, 480px); grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .g { grid-column: span 3; }
+  .g--wide, .g--half-sm { grid-column: span 6; }
+  .g--long { grid-column: span 9; }
+}
+
+/* ---------- Плитка ---------- */
+.g__link {
+  display: grid;
+  gap: .625rem;
+  color: inherit;
+  text-decoration: none;
+  cursor: zoom-in;
+}
+.g picture {
+  --cut: 22px;
+  display: block;
+  height: var(--row);
+  overflow: hidden;
+  background: var(--line-soft);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut));
+}
+.g img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s cubic-bezier(.2, .7, .2, 1);
+}
+/* изделие без фона: графитовая плашка, кадр целиком */
+.g--cut picture { background: light-dark(#202325, #2C3032); }
+.g--cut img { object-fit: contain; padding: 4% 6%; }
+
+.g__cap {
+  font: 400 .9375rem/1.35 var(--font-text);
+  color: var(--text-muted);
+  transition: color .2s linear;
+}
+
+@media (hover: hover) {
+  .g__link:hover img { transform: scale(1.035); }
+  .g__link:hover .g__cap { color: var(--text); }
+}
+.g__link:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+/* Fancybox: цвета темы сайта (как на странице товара и в «Документах») */
+.fancybox__container {
+  --fancybox-bg: rgb(17 19 20 / .96);
+  --f-button-bg: rgb(232 231 226 / .08);
+  --f-button-hover-bg: #657246;
+  --f-button-color: #E8E7E2;
+  --f-button-border-radius: 0;
+  --f-arrow-bg: rgb(232 231 226 / .08);
+  --f-arrow-hover-bg: #657246;
+  --f-arrow-color: #E8E7E2;
+  --f-arrow-border-radius: 0;
+  --f-close-border-radius: 0;
+  --f-close-button-hover-bg: #657246;
+  --f-counter-border-radius: 0;
+}
+.fancybox__container .f-caption { font: 400 .9375rem/1.4 var(--font-text); }
+
+@media (prefers-reduced-motion: reduce) {
+  .g img, .g__cap { transition: none; }
+  .g__link:hover img { transform: none; }
+}

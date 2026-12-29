@@ -128,7 +128,7 @@
     if (!window.pdsCart) return;
     const c = color();
     const d = add.dataset;
-    window.pdsCart.add({ id: `${d.id}-${c.toLowerCase()}`, name: d.name, variant: c, price: null, image: d.image }, qty);
+    window.pdsCart.add({ id: `${d.id}-${c.toLowerCase()}`, name: d.name, variant: c, price: null, image: d.image, url: 'product.html' }, qty);
     status.textContent = `${d.name}, ${c.toLowerCase()}, ${qty} шт. — в корзине`;
     if (!add.dataset.label) add.dataset.label = add.textContent;
     add.textContent = 'Добавлено';

@@ -180,7 +180,8 @@
 .site-footer__row:first-child { min-height: 55px; padding-top: 11px; align-items: flex-start; }
 .site-footer__row:first-child .site-footer__links { padding-top: 13px; }
 /* нижний ряд — 120px: знак с копирайтом слева, ссылки справа */
-.site-footer__row--legal { min-height: 120px; }
+/* снизу столько же, сколько от ссылок первой строки до знака: 16px отступа под ссылками + 45px */
+.site-footer__row--legal { min-height: 0; padding-block: 45px 61px; }
 
 .site-footer__links,
 .site-footer__links ul {
@@ -226,14 +227,24 @@
 
 .site-footer__sign {
   display: flex;
-  align-items: center;
+  align-items: flex-end; /* копирайт и подпись — по нижнему краю знака */
   flex-wrap: wrap;
   gap: 10px 24px;
 }
 .site-footer__brand { display: block; color: var(--text); }
 .site-footer__logo { display: block; width: auto; height: 30px; }
 .site-footer__dot { fill: #657246; }
-.site-footer__copy { color: #CCC; font-size: 12px; line-height: 1.2; }
+.site-footer__copy { color: #CCC; font-size: 12px; line-height: 1; margin-bottom: -.18em; } /* нижняя линия букв — на нижнем краю знака */
+/* подпись разработчика — тем же мелким шрифтом, ссылка подчёркнута */
+.site-footer__credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+}
+@media (hover: hover) {
+  .site-footer__credit a:hover { color: #fff; }
+}
 
 .site-footer a:focus-visible,
 .site-footer__links button:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
@@ -249,7 +260,7 @@
   .site-footer__links ul,
   .site-footer__links--end { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 30px; width: 100%; }
   .site-footer__social { margin: 8px 0 0 -13px; }
-  .site-footer__row--legal { gap: 24px; padding-block: 24px 28px; min-height: 0; }
+  .site-footer__row--legal { gap: 24px; padding-block: 24px 32px; min-height: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

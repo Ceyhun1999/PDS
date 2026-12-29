@@ -1,0 +1,99 @@
+/* Страница «О бренде».
+   Шапка как у «Галереи» и «Документов». Главное на странице — «Расшифровка»: знак ПДС из логотипа разрезан на буквы,
+   под каждой слово названия (Пром. / Дизайн / Смоленск); оливковый параллелограмм знака остаётся у «Д».
+   Дальше «Что мы делаем»: снимок изделия со срезанным углом и текст заказчика. В конце паспорт покупки:
+   строки «что — как», как табличка комплектации на странице товара. */
+
+.about {
+  padding: calc(var(--header-h) + clamp(2.5rem, 6vw, 5rem)) var(--gutter) clamp(3.5rem, 7vw, 6rem);
+}
+
+.about__head {
+  display: grid;
+  gap: 1rem 4rem;
+  align-items: end;
+  margin-bottom: clamp(2.5rem, 6vw, 5rem);
+}
+.about__title {
+  font: 800 clamp(4rem, 19vw, 11rem)/.78 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: -.01em;
+}
+.about__lead {
+  max-width: 36ch;
+  font: 400 1.0625rem/1.5 var(--font-text);
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+/* ---------- Расшифровка названия ---------- */
+.name { margin-bottom: clamp(4rem, 10vw, 8rem); }
+.name__list {
+  display: grid;
+  grid-template-columns: 209fr 242fr 201fr; /* ширины букв знака: буквы стоят в тех же пропорциях, что в логотипе */
+  gap: clamp(.75rem, 3vw, 3rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.name__item { display: grid; gap: clamp(.75rem, 2vw, 1.5rem); align-content: start; min-width: 0; }
+.name__glyph { display: block; width: 100%; height: auto; fill: var(--text); }
+.name__glyph .name__dot { fill: #657246; }
+.name__word {
+  font: 700 clamp(1.125rem, 4.4vw, 3.5rem)/1 var(--font-display);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Что мы делаем ---------- */
+.make {
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 3rem);
+  margin-bottom: clamp(4rem, 10vw, 8rem);
+}
+.make__shot {
+  --cut: 22px;
+  display: block;
+  overflow: hidden;
+  background: var(--line-soft);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut));
+}
+.make__shot img { display: block; width: 100%; height: auto; }
+.make__text { display: grid; gap: 1rem; align-content: start; max-width: 62ch; }
+.make__text p { font: 400 1.0625rem/1.6 var(--font-text); text-wrap: pretty; }
+.make__title,
+.deal__title {
+  font: 800 clamp(2.25rem, 6vw, 4rem)/.9 var(--font-display);
+  text-transform: uppercase;
+  margin-bottom: .25rem;
+}
+.make__links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .75rem; }
+.make__links .button { width: auto; }
+
+@media (min-width: 1024px) {
+  .about__head { grid-template-columns: auto minmax(0, 1fr); }
+  .about__lead { padding-bottom: .4em; }
+  .make { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; }
+}
+
+/* ---------- Как у нас купить ---------- */
+.deal { max-width: 980px; }
+.deal__list { margin: clamp(1.25rem, 3vw, 2rem) 0 0; }
+.deal__list > div {
+  display: grid;
+  gap: .25rem 2rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line-soft);
+}
+.deal__list > div:last-child { border-bottom: 1px solid var(--line-soft); }
+.deal__list dt { font: 700 1.5rem/1 var(--font-display); text-transform: uppercase; }
+.deal__list dd { margin: 0; font: 400 1.0625rem/1.5 var(--font-text); color: var(--text-muted); }
+.deal__list a,
+.deal__more a { color: var(--text); text-decoration: underline; text-underline-offset: .18em; }
+.deal__list a:hover,
+.deal__more a:hover { color: var(--accent); }
+.deal__more { margin-top: 1.5rem; font: 400 1rem/1.5 var(--font-text); color: var(--text-muted); }
+
+@media (min-width: 720px) {
+  .deal__list > div { grid-template-columns: 12rem minmax(0, 1fr); align-items: baseline; }
+}
